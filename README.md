@@ -1,106 +1,69 @@
-# Skinfolio
+# ![Skinfolio — A League of Legends collection](assets/skinfolio.svg)
 
-Skinfolio is a personal League of Legends collection dashboard for exploring
-the current cosmetic catalog and tracking collection progress. The interface is
-currently available in Spanish.
+Find the one skin missing from a favorite champion, see which chromas you own,
+or open the artwork for a closer look. Skinfolio groups my League of Legends
+collection by champion. The interface is in Spanish.
 
-## Features
+**[Explore the collection](https://skinfolio.chanuar.com/)**
 
-- Explore three owned skins from the champions with the highest mastery.
-- Jump to champions one skin from completion, recent acquisitions, and active
-  offers for the five champions with the highest mastery.
-- Browse skins and chromas grouped by champion.
-- Search, filter, and sort the catalog by ownership, rarity, completion, or
-  mastery.
-- Track owned skins, chromas, collection value, and completion progress.
-- Review active offers, other cosmetics, recent activity, and match history
-  when those data sources are available.
-- Inspect skin and chroma artwork in an accessible dialog; use previous/next
-  buttons or arrow keys to move through the current selection. Motion respects
-  the reduced-motion preference.
+## Inside the collection
 
-## Data sources
+- **Owned or missing?** Colored cards mark owned skins. A dimmed card with a lock
+  marks a missing skin. Filter by ownership or rarity, or jump straight to
+  champions one skin away from completion.
+- **Skins and chromas.** Open a card to inspect its artwork and chromas. Use the
+  arrow keys to move through the selection.
+- **What's changed?** Check recent acquisitions and offers for the champions
+  with the highest mastery. Other cosmetics and match history appear when
+  their data is available.
 
-The public catalog and artwork come from
-[CommunityDragon](https://www.communitydragon.org/), so catalog data follows the
-latest available League of Legends patch. Production serves a compact, validated
-catalog through `/api/skins`, cached at the edge and in the browser for one hour.
-Only public catalog fields are cached; personal collection data is read separately.
-If this endpoint fails, the app falls back to CommunityDragon directly. Local Vite
-development uses CommunityDragon directly as well.
+## Where the data comes from
 
-Personal collection data is read from Supabase through its REST API. The
-browser uses only a publishable key; Row Level Security must protect all exposed
-tables. Skinfolio still provides catalog browsing when Supabase is not
-configured.
+| Source                                              | What it provides                                               |
+| --------------------------------------------------- | -------------------------------------------------------------- |
+| [CommunityDragon](https://www.communitydragon.org/) | The public League cosmetic catalog and artwork.                |
+| Supabase                                            | Personal collection data, including skin and chroma ownership. |
 
-## Tech stack
+In production, `/api/skins` serves a validated public catalog, cached at the
+edge and in the browser for one hour. If the endpoint fails, the app requests
+the catalog directly from CommunityDragon. Local development uses CommunityDragon
+directly. The personal collection is read separately through the Supabase REST API.
 
-- React 19
-- React Router 7
-- TypeScript
-- Vite
-- Supabase REST API
-- Vitest and Testing Library
-- ESLint, Prettier, Husky, and lint-staged
+## Run locally
 
-## Getting started
-
-### Requirements
-
-- Node.js 20.19 or newer. Node 22 is the repository default.
-- npm
-
-### Setup
+Use Node.js 22 (the repository default) and npm. The minimum supported Node
+version is 20.19.
 
 ```bash
 git clone https://github.com/chanuar/skinfolio.git
 cd skinfolio
 npm ci
+npm run dev
 ```
 
-Copy `.env.example` to `.env` and provide the browser-safe Supabase values if
-you want to load personal collection data:
+You can browse the public catalog immediately. To load personal collection
+data, copy `.env.example` to `.env`, set the two values below, then restart Vite.
 
 ```dotenv
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-Never use a Supabase service-role key in this application.
+Use a browser-safe publishable key and protect the exposed tables with Row
+Level Security. Keep service-role keys out of the frontend.
 
-Start the development server:
+## Development
 
-```bash
-npm run dev
-```
+Built with React 19, React Router 7, TypeScript and Vite. Vitest and Testing
+Library cover the application. ESLint and Prettier check code style.
 
-## Available scripts
-
-| Command                | Description                               |
-| ---------------------- | ----------------------------------------- |
-| `npm run dev`          | Start the Vite development server.        |
-| `npm run build`        | Type-check and create a production build. |
-| `npm run preview`      | Preview the production build locally.     |
-| `npm run lint`         | Run ESLint with zero warnings allowed.    |
-| `npm run format`       | Format supported files with Prettier.     |
-| `npm run format:check` | Check formatting without changing files.  |
-| `npm run typecheck`    | Run strict TypeScript checks.             |
-| `npm test`             | Run the Vitest suite once.                |
-| `npm run test:watch`   | Run Vitest in watch mode.                 |
-
-## Project structure
-
-```text
-src/
-├── app/                  # Application startup, routing, metadata, and 404 UI
-├── products/skinfolio/   # Skinfolio routes, components, models, APIs, and CSS
-├── shared/config/        # Browser-safe Supabase environment configuration
-└── test/                 # Shared test setup
-public/                   # Static assets, robots.txt, and sitemap.xml
-```
-
-## Contributing
+| Path                      | Contents                                                      |
+| ------------------------- | ------------------------------------------------------------- |
+| `src/products/skinfolio/` | Collection routes, components, models, API clients and styles |
+| `src/app/`                | Startup, routing, metadata and the 404 page                   |
+| `src/worker.ts`           | Production endpoint for the public catalog                    |
+| `src/shared/config/`      | Browser-safe Supabase configuration                           |
+| `src/test/`               | Shared test setup                                             |
 
 Before opening a pull request, run:
 
@@ -112,8 +75,8 @@ npm test
 npm run build
 ```
 
-Git hooks run lint-staged checks before commits and the type-check and test
-suite before pushes.
+Use `npm run test:watch` while developing, `npm run format` to apply formatting,
+and `npm run preview` to serve the production build locally. Husky runs
+lint-staged before commits and type checks and tests before pushes.
 
-Skinfolio is a personal, unofficial project and is not affiliated with Riot
-Games.
+Skinfolio is a personal, unofficial project and is not affiliated with Riot Games.
