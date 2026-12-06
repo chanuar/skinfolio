@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="230" viewBox="0 0 452 230" role="img" aria-labelledby="title description">
+  <title id="title">How Skinfolio builds a collection card</title>
+  <desc id="description">CommunityDragon's public skin catalog reaches the browser through the edge worker at /api/skins. Owned skin and chroma IDs arrive separately from Supabase. Skinfolio combines both inputs.</desc>
+  <style>
+    :root {
+      --ink: #253649; --muted: #435568; --line: #566a7b;
+      --gold: #866429; --teal: #08716e; --card: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f0e6d2; --muted: #b7c8d6; --line: #94a8b7;
+        --gold: #c8aa6e; --teal: #59c7bc; --card: #111d2a;
+      }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="var(--line)"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="var(--line)" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M110 66v25"/>
+    <path d="M110 146v13q0 7 7 7h62q7 0 7 7v7"/>
+    <path d="M342 66v93q0 7-7 7h-62q-7 0-7 7v7"/>
+  </g>
+  <g fill="var(--card)" stroke-width="1.6">
+    <rect x="7" y="6" width="206" height="60" rx="8" stroke="var(--gold)"/>
+    <rect x="239" y="6" width="206" height="60" rx="8" stroke="var(--teal)"/>
+    <rect x="33" y="94" width="154" height="52" rx="6" stroke="var(--line)"/>
+  </g>
+  <rect x="142" y="184" width="168" height="40" rx="20" fill="#0a1428" stroke="var(--gold)" stroke-width="2"/>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" fill="var(--ink)">
+    <g font-size="18" font-weight="600">
+      <text x="110" y="31">CommunityDragon</text><text x="342" y="31">Supabase</text>
+      <text x="110" y="116">Edge worker</text>
+    </g>
+    <g font-size="15" fill="var(--muted)">
+      <text x="110" y="52">Public skin catalog</text><text x="342" y="52">Owned skin &amp; chroma IDs</text>
+      <text x="110" y="136" font-family="Consolas, monospace">/api/skins</text>
+    </g>
+    <text x="226" y="210" font-family="Georgia, serif" font-size="21" font-weight="bold" fill="#f0e6d2">Skinfolio</text>
+  </g>
+</svg>

@@ -39,12 +39,9 @@ browser, an owned skin appears in color and a missing skin carries a lock. A ski
 its chromas each have their own ID, which is why owning Hwei's original doesn't
 automatically light up every swatch.
 
-```mermaid
-flowchart LR
-    catalog["CommunityDragon"] -->|Public skin catalog| worker["Edge worker"]
-    worker -->|GET /api/skins| collection["Skinfolio"]
-    ownership["Supabase"] -->|Owned skin and chroma IDs| collection
-```
+<p align="center">
+  <img src="assets/card-data-flow.svg" alt="The public skin catalog flows from CommunityDragon through the edge worker to Skinfolio. Supabase sends owned skin and chroma IDs directly to Skinfolio.">
+</p>
 
 The [worker](src/worker.ts) validates and compacts the public skin catalog and caches it
 for one hour at the edge and in the browser. Ownership travels separately through the
