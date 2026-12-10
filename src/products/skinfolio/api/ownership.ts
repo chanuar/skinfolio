@@ -51,7 +51,7 @@ class SupabaseRestError extends Error {
   }
 }
 
-// Solo lectura con la clave publicable: RLS limita lo que el navegador puede leer.
+// Read-only with the publishable key: RLS limits what the browser can read.
 const URL = supabaseEnvironment.url;
 const KEY = supabaseEnvironment.publishableKey;
 
@@ -69,7 +69,7 @@ async function q<T extends object>(pathAndQuery: string, range?: string): Promis
   return res.json() as Promise<T[]>;
 }
 
-// Supabase corta cada respuesta en 1000 filas por defecto.
+// Supabase caps every response at 1000 rows by default.
 async function qAll<T extends object>(pathAndQuery: string, pageSize = 1000): Promise<T[]> {
   const rows: T[] = [];
   for (let offset = 0; ; offset += pageSize) {
@@ -85,7 +85,7 @@ async function optional<T>(promise: Promise<T>): Promise<OptionalResult<T>> {
   try {
     return { data: await promise, warning: null };
   } catch (error) {
-    // Tabla inexistente (migración sin aplicar): se trata como dato ausente, no como error.
+    // Missing table (migration not applied yet): treat it as absent data, not as an error.
     if (error instanceof SupabaseRestError && ['42P01', 'PGRST205'].includes(error.code ?? '')) {
       return { data: null, warning: null };
     }

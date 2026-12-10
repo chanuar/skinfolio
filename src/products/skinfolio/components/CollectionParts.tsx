@@ -237,8 +237,6 @@ export function Controls({
         : 'Buscar skin o campeón';
   return (
     <>
-      {/* Solo esta fila es sticky: en móvil los chips ocupan 3-4 filas y
-          fijarlos también se comía media pantalla al hacer scroll. */}
       <div className="controls">
         <div className="controls__row">
           <div className="tabs" role="group" aria-label="Tipo de colección">
@@ -370,8 +368,8 @@ export function SkinCard({
   offer?: Offer | null;
 }) {
   const rarity = rarityInfo(skin.rarity);
-  // El estado (poseída, rareza, chromas) solo se ve por color/candado: hay que
-  // decirlo también en el nombre accesible para lectores de pantalla.
+  // Owned state, rarity and chromas are only shown through color and the lock icon,
+  // so the accessible name has to state them for screen readers.
   const label =
     `${skin.name}, ${rarity.label}${skin.isLegacy ? ', Legacy' : ''}, ` +
     `${owned ? 'en tu colección' : 'no poseída'}` +
@@ -445,8 +443,8 @@ export function ChampionSection({
   assetUrl: AssetUrl;
   onOpen: OpenSkin;
 }) {
-  // ownedCount/total llegan calculados sobre TODAS las skins del campeón,
-  // no sobre las filtradas: así "completo" no se enciende al filtrar por "Poseído".
+  // ownedCount/total cover ALL of the champion's skins, not the filtered ones,
+  // so "complete" does not light up when filtering by "Poseído".
   const complete = ownedCount === total && total > 0;
   return (
     <section className="champ">
@@ -579,7 +577,7 @@ export function ChromaSection({
   assetUrl: AssetUrl;
   onOpen: OpenSkin;
 }) {
-  // ownedCount/total vienen del total real del campeón (sin filtros), ver ChampionSection.
+  // ownedCount/total come from the champion's unfiltered totals; see ChampionSection.
   const complete = ownedCount === total && total > 0;
   return (
     <section className="champ">

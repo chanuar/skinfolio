@@ -53,8 +53,8 @@ body.skinfolio-page {
   --arcane: #0ac8b9;
   --defeat: #e05c5c;
 
-  /* Gemas de rareza (estándar va un paso más claro que --muted
-     para que "rareza estándar" no se lea igual que "texto secundario") */
+  /* Rarity gems. Standard is one step lighter than --muted so the standard
+     rarity does not read as secondary text. */
   --r-standard: #b8b2a3;
   --r-epic: #3f9bd8;
   --r-legendary: #e0703b;
@@ -294,8 +294,8 @@ body.skinfolio-page {
     color: var(--muted);
   }
 
-  /* Solo la fila de pestañas/búsqueda/orden es sticky; los chips de filtro
-   se desplazan con la página (en móvil ocupaban media pantalla fijados). */
+  /* Only the tabs, search and sort row is sticky. The filter chips scroll with
+   the page: pinned on mobile they took half the screen. */
   .controls {
     margin: 22px 0 0;
     position: sticky;
@@ -375,7 +375,7 @@ body.skinfolio-page {
   .controls__search::placeholder {
     color: var(--muted);
   }
-  /* Anillo de foco en --gold (8.25:1): --gold-deep no llegaba al 3:1 de WCAG */
+  /* Focus ring in --gold (8.25:1): --gold-deep missed the WCAG 3:1 minimum. */
   .controls__search:focus-visible {
     border-color: var(--gold);
     box-shadow:
@@ -477,8 +477,8 @@ body.skinfolio-page {
 
   .champ {
     margin: 26px 0 6px;
-    /* Las ~170 secciones fuera de pantalla se saltan layout y pintado;
-     el tamaño estimado evita saltos de scroll (una fila de cartas ≈ 300px). */
+    /* The ~170 offscreen sections skip layout and paint; the estimated size
+     avoids scroll jumps (one row of cards is about 300px). */
     content-visibility: auto;
     contain-intrinsic-size: auto 340px;
   }
@@ -518,7 +518,7 @@ body.skinfolio-page {
     gap: 12px;
   }
 
-  /* Carta de skin: proporción de pantalla de carga (308×560) */
+  /* Skin card: loading screen aspect ratio (308×560). */
   .skin {
     position: relative;
     background: var(--panel);
@@ -542,8 +542,8 @@ body.skinfolio-page {
     object-fit: cover;
     object-position: top center;
   }
-  /* El velo llega antes a opacidad alta: con el gradiente anterior, la primera
-   línea de un nombre a dos líneas caía a ~3.6:1 sobre splashes claros. */
+  /* The veil reaches high opacity earlier: with the previous gradient, the first
+   line of a two-line name dropped to ~3.6:1 over light splashes. */
   .skin__veil {
     position: absolute;
     inset: 0;
@@ -590,8 +590,8 @@ body.skinfolio-page {
     padding: 2px 8px;
   }
 
-  /* Poseída: marco interior dorado (borde en oro pleno para que el estado
-   se distinga de un vistazo; el oscuro no llegaba a 3:1 sobre el panel) */
+  /* Owned: inner gold frame. The border uses full gold so the state reads at a
+   glance; the darker gold missed 3:1 against the panel. */
   .skin--owned {
     border-color: var(--gold);
   }
@@ -836,7 +836,7 @@ body.skinfolio-page {
     gap: 6px 10px;
   }
 
-  /* min-height 24px: tamaño mínimo de objetivo táctil (WCAG 2.5.8) */
+  /* min-height 24px: minimum touch target size (WCAG 2.5.8). */
   .chroma {
     display: inline-flex;
     align-items: center;

@@ -6,8 +6,8 @@ type RawWard = { id: number; name: string; wardImagePath: string };
 type RawEmote = { id: number; name?: string; inventoryIcon: string };
 type RawIcon = { id: number; title?: string; imagePath: string };
 
-// El catálogo NO vive en nuestra base de datos: aquí está siempre al día
-// con el último parche y las imágenes se sirven desde su CDN.
+// The catalogue does not live in our database: reading it from CommunityDragon keeps it
+// current with the latest patch, and its CDN serves the images.
 
 export function assetUrl(path: string | null | undefined) {
   if (!path) return '';

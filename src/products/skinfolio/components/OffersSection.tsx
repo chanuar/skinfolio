@@ -27,7 +27,7 @@ export function OffersSection({
       </div>
     );
   }
-  // Las ofertas llegan preordenadas (no poseídas primero, luego mayor descuento).
+  // Offers arrive presorted: unowned first, then deepest discount.
   const resolved = offers.flatMap((offer) => {
     const skin = offer.skinId == null ? undefined : catalog.skinById.get(offer.skinId);
     return skin ? [{ offer, skin }] : [];

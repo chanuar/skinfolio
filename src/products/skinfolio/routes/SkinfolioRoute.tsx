@@ -84,8 +84,8 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
 
   const [mode, setMode] = useState<CollectionMode>('skins');
   const [query, setQuery] = useState('');
-  // Filtrar ~1900 cartas en cada pulsación bloquea el tecleo: el input usa
-  // `query` (respuesta inmediata) y las vistas usan la versión diferida.
+  // Filtering ~1900 cards on every keystroke blocks typing: the input uses
+  // `query` (instant feedback) and the views use the deferred value.
   const deferredQuery = useDeferredValue(query);
   const [view, setView] = useState<CollectionView>('all');
   const [sort, setSort] = useState<CollectionSort>('mastery');
