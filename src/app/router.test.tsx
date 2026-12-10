@@ -1,6 +1,7 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createMemoryRouter, matchRoutes, RouterProvider } from 'react-router';
+import { NotFound } from './NotFound';
 import { RouteEnvironment } from './RouteEnvironment';
 import { routes } from './router';
 
@@ -85,5 +86,18 @@ describe('Skinfolio router', () => {
       'noindex, nofollow',
     );
     expect(document.querySelector('link[rel="canonical"]')).not.toBeInTheDocument();
+  });
+  it('offers a way back to the collection from unknown routes', () => {
+    const router = createMemoryRouter([{ path: '*', element: <NotFound /> }], {
+      initialEntries: ['/missing'],
+    });
+    render(<RouterProvider router={router} />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('no está en la colección');
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
+    expect(screen.getByRole('link', { name: 'Volver a la colección' })).toHaveAttribute(
+      'href',
+      '/',
+    );
+    router.dispose();
   });
 });

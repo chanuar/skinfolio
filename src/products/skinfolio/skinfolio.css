@@ -660,6 +660,46 @@ body.skinfolio-page {
     transform: translateY(1px);
   }
 
+  .vault.not-found {
+    margin-top: 48px;
+    padding: clamp(28px, 6vw, 56px) clamp(22px, 5vw, 48px);
+  }
+  .not-found__title {
+    margin: 10px 0 14px;
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .not-found__text {
+    max-width: 52ch;
+    margin: 0 0 28px;
+    color: var(--muted);
+  }
+  .not-found__action {
+    display: inline-block;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background:
+      linear-gradient(180deg, var(--panel), #081020) padding-box,
+      linear-gradient(180deg, var(--gold), var(--gold-deep)) border-box;
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 22px;
+    transition:
+      box-shadow 150ms ease,
+      color 150ms ease;
+  }
+  .not-found__action:hover {
+    color: #f4e4bc;
+    box-shadow: 0 0 14px rgba(200, 170, 110, 0.3);
+  }
+
   .loading {
     text-align: center;
     color: var(--muted);
