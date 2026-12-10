@@ -49,7 +49,9 @@ describe('Skinfolio router', () => {
 
     render(<RouterProvider router={router} />);
 
-    await waitFor(() => expect(document.title).toBe('Skinfolio'));
+    await waitFor(() =>
+      expect(document.title).toBe('Skinfolio | Colección de skins de League of Legends'),
+    );
     expect(document.body).toHaveClass('skinfolio-page');
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',

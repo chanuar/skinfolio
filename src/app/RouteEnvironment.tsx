@@ -3,8 +3,9 @@ import { Outlet, useLocation, useMatches } from 'react-router';
 
 const META = {
   skinfolio: {
-    title: 'Skinfolio',
-    description: 'Mi colección de skins de League of Legends: skins, chromas, ofertas y progreso.',
+    title: 'Skinfolio | Colección de skins de League of Legends',
+    description:
+      'Mi colección de skins de League of Legends: skins y chromas por campeón y rareza, ofertas de la tienda y progreso de la colección.',
     image:
       'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ahri/skins/skin27/images/ahri_splash_centered_27.jpg',
   },
