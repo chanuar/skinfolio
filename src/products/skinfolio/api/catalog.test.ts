@@ -43,3 +43,36 @@ it('retries a failed cosmetics download and caches a successful one', async () =
   expect(await fetchCosmeticsCatalog()).toBe(catalog);
   expect(fetch).toHaveBeenCalledTimes(6);
 });
+
+it('groups skins by champion, skips base skins and strips the skin name from chromas', async () => {
+  const skins = {
+    '1000': { id: 1000, name: 'Annie', isBase: true },
+    '1001': {
+      id: 1001,
+      name: 'Goth Annie',
+      chromas: [{ id: 1002, name: 'Goth Annie (Ruby)' }, { id: 1003 }],
+    },
+    '99001': { id: 99001, name: 'Orphan skin' },
+  };
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string) =>
+      url.endsWith('champion-summary.json')
+        ? Response.json([
+            { id: -1, name: 'None' },
+            { id: 1, name: 'Annie' },
+          ])
+        : Response.json(skins),
+    ),
+  );
+
+  const catalog = await fetchCatalog();
+
+  expect(catalog.champions).toEqual([{ id: 1, name: 'Annie' }]);
+  expect(catalog.skinsByChampion.get(1)?.map((skin) => skin.id)).toEqual([1001]);
+  expect([...catalog.skinById.keys()]).toEqual([1001]);
+  expect(catalog.skinById.get(1001)?.chromas.map((chroma) => chroma.name)).toEqual([
+    'Ruby',
+    'Chroma 1003',
+  ]);
+});
