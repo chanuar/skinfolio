@@ -6,8 +6,7 @@ const META = {
     title: 'Skinfolio | Colección de skins de League of Legends',
     description:
       'Mi colección de skins de League of Legends: skins y chromas por campeón y rareza, ofertas de la tienda y progreso de la colección.',
-    image:
-      'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ahri/skins/skin27/images/ahri_splash_centered_27.jpg',
+    image: '/og.jpg',
   },
   notFound: {
     title: 'Página no encontrada | Skinfolio',
@@ -29,7 +28,7 @@ export function RouteEnvironment() {
   const name = (page?.handle as { page: Page } | undefined)?.page ?? 'notFound';
   const meta = META[name];
   const pageUrl = new URL(name === 'skinfolio' ? '/' : location.pathname, SITE_URL).href;
-  const image = new URL(meta.image, window.location.origin).href;
+  const image = new URL(meta.image, SITE_URL).href;
   const previousPath = useRef(location.pathname);
 
   useEffect(() => {
@@ -55,8 +54,8 @@ export function RouteEnvironment() {
       <meta property="og:site_name" content="Skinfolio" />
       <meta property="og:url" content={pageUrl} />
       <meta property="og:image" content={image} />
-      <meta property="og:image:width" content={name === 'skinfolio' ? '1280' : '64'} />
-      <meta property="og:image:height" content={name === 'skinfolio' ? '720' : '64'} />
+      <meta property="og:image:width" content={name === 'skinfolio' ? '1200' : '64'} />
+      <meta property="og:image:height" content={name === 'skinfolio' ? '630' : '64'} />
       <meta
         name="twitter:card"
         content={name === 'skinfolio' ? 'summary_large_image' : 'summary'}

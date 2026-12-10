@@ -54,6 +54,10 @@ describe('Skinfolio router', () => {
       expect(document.title).toBe('Skinfolio | Colección de skins de League of Legends'),
     );
     expect(document.body).toHaveClass('skinfolio-page');
+    expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://skinfolio.chanuar.com/og.jpg',
+    );
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',
       'https://skinfolio.chanuar.com/',
