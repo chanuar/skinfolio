@@ -1,11 +1,3 @@
-/* =============================================================================
-   Skinfolio — tema "cámara hextech"
-   Paleta y tipografía tomadas del mundo visual del propio juego:
-   azul abismo, paneles de forja, oro hextech y acento arcano.
-   ========================================================================== */
-
-/* Tipografías reales del cliente de LoL (autoalojadas en /public/fonts):
-   Beaufort for LOL para display y Spiegel para cuerpo. */
 @font-face {
   font-family: 'Beaufort for LOL';
   src: url('/fonts/beaufort-medium.woff2') format('woff2');
@@ -50,16 +42,16 @@
 }
 
 body.skinfolio-page {
-  --void: #010a13; /* fondo profundo del cliente */
-  --panel: #0a1428; /* panel elevado */
-  --panel-2: #0e1d33; /* panel secundario / hover */
-  --line: #1e2d45; /* bordes fríos */
-  --gold: #c8aa6e; /* oro hextech */
-  --gold-deep: #785a28; /* oro forjado oscuro */
-  --parchment: #f0e6d2; /* texto principal */
-  --muted: #a09b8c; /* texto secundario */
-  --arcane: #0ac8b9; /* acento arcano: señales "vivas" */
-  --defeat: #e05c5c; /* rojo apagado: derrota en el historial de partidas */
+  --void: #010a13;
+  --panel: #0a1428;
+  --panel-2: #0e1d33;
+  --line: #1e2d45;
+  --gold: #c8aa6e;
+  --gold-deep: #785a28;
+  --parchment: #f0e6d2;
+  --muted: #a09b8c;
+  --arcane: #0ac8b9;
+  --defeat: #e05c5c;
 
   /* Gemas de rareza (estándar va un paso más claro que --muted
      para que "rareza estándar" no se lea igual que "texto secundario") */
@@ -152,13 +144,10 @@ body.skinfolio-page {
     transform: translateY(0);
   }
 
-  /* --------------------------------------------------------------------------
-   Cabecera: identidad del invocador
-   ------------------------------------------------------------------------ */
   .header {
     display: flex;
     align-items: center;
-    flex-wrap: wrap; /* en móvil, el pill y el botón caen a una segunda fila */
+    flex-wrap: wrap;
     gap: 14px;
     padding: 22px 0 18px;
     border-bottom: 1px solid var(--line);
@@ -196,10 +185,6 @@ body.skinfolio-page {
   .header__spacer {
     flex: 1;
   }
-  /* --------------------------------------------------------------------------
-   La Cámara: indicador principal de la colección (elemento firma)
-   Un medidor forjado en oro + estantería de gemas por rareza.
-   ------------------------------------------------------------------------ */
   .vault {
     margin: 26px 0 8px;
     padding: 22px 24px 20px;
@@ -279,7 +264,6 @@ body.skinfolio-page {
     transition: width 600ms ease;
   }
 
-  /* Estantería de gemas por rareza */
   .gems {
     display: flex;
     flex-wrap: wrap;
@@ -310,9 +294,6 @@ body.skinfolio-page {
     color: var(--muted);
   }
 
-  /* --------------------------------------------------------------------------
-   Controles: buscar, filtrar, ordenar
-   ------------------------------------------------------------------------ */
   /* Solo la fila de pestañas/búsqueda/orden es sticky; los chips de filtro
    se desplazan con la página (en móvil ocupaban media pantalla fijados). */
   .controls {
@@ -342,7 +323,6 @@ body.skinfolio-page {
     margin: 0 4px;
   }
 
-  /* Pestañas Skins / Chromas */
   .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -404,7 +384,6 @@ body.skinfolio-page {
     outline: none;
   }
 
-  /* Botones hextech: borde de gradiente forjado + relleno dorado al activarse */
   .chip {
     border: 1px solid transparent;
     border-radius: 3px;
@@ -449,7 +428,6 @@ body.skinfolio-page {
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
   }
 
-  /* Chips de rareza: gema propia; activo = brillo de su color, no oro */
   .chip__stone {
     width: 9px;
     height: 9px;
@@ -497,9 +475,6 @@ body.skinfolio-page {
     color: var(--parchment);
   }
 
-  /* --------------------------------------------------------------------------
-   Secciones por campeón y rejilla de skins
-   ------------------------------------------------------------------------ */
   .champ {
     margin: 26px 0 6px;
     /* Las ~170 secciones fuera de pantalla se saltan layout y pintado;
@@ -629,7 +604,6 @@ body.skinfolio-page {
     pointer-events: none;
   }
 
-  /* No poseída: apagada, con candado */
   .skin--locked .skin__img {
     filter: grayscale(0.9) brightness(0.5);
   }
@@ -646,9 +620,6 @@ body.skinfolio-page {
     opacity: 0.9;
   }
 
-  /* --------------------------------------------------------------------------
-   Estados: carga, aviso de fuente de datos, vacío
-   ------------------------------------------------------------------------ */
   .notice {
     margin: 20px 0;
     padding: 14px 16px;
@@ -745,9 +716,6 @@ body.skinfolio-page {
     }
   }
 
-  /* --------------------------------------------------------------------------
-   Vista de chromas: cartas por skin con gemas de color reales
-   ------------------------------------------------------------------------ */
   .chromagrid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -874,9 +842,6 @@ body.skinfolio-page {
     }
   }
 
-  /* --------------------------------------------------------------------------
-   Modal: splash / render de chroma en grande + selector de gemas
-   ------------------------------------------------------------------------ */
   .skin {
     cursor: pointer;
   }
@@ -981,7 +946,6 @@ body.skinfolio-page {
     object-fit: cover;
     object-position: center 20%;
   }
-  /* Render de chroma: PNG del modelo → contain, centrado */
   .modal__img-wrap--render .modal__img {
     object-fit: contain;
     object-position: center;
@@ -1120,16 +1084,10 @@ body.skinfolio-page {
     }
   }
 
-  /* --------------------------------------------------------------------------
-   Distinción de honor/retos en la cabecera
-   ------------------------------------------------------------------------ */
   .header__flair-muted {
     color: var(--muted);
   }
 
-  /* --------------------------------------------------------------------------
-   Extras de la Cámara: valor de tienda y cartera
-   ------------------------------------------------------------------------ */
   .vault__value {
     margin-bottom: 6px;
   }
@@ -1148,9 +1106,6 @@ body.skinfolio-page {
     color: var(--muted);
   }
 
-  /* --------------------------------------------------------------------------
-   Insignia de recuento en la pestaña Ofertas
-   ------------------------------------------------------------------------ */
   .tab__badge {
     display: inline-block;
     margin-left: 6px;
@@ -1168,9 +1123,6 @@ body.skinfolio-page {
     box-shadow: 0 0 8px rgba(200, 170, 110, 0.35);
   }
 
-  /* --------------------------------------------------------------------------
-   Cabecera de sección reutilizable (Ofertas, Otros)
-   ------------------------------------------------------------------------ */
   .section-head {
     display: flex;
     align-items: baseline;
@@ -1193,9 +1145,6 @@ body.skinfolio-page {
     font-size: 0.82rem;
   }
 
-  /* --------------------------------------------------------------------------
-   Ofertas: etiqueta de precio superpuesta sobre la carta de skin
-   ------------------------------------------------------------------------ */
   .skin__price {
     position: absolute;
     right: 7px;
@@ -1229,9 +1178,6 @@ body.skinfolio-page {
     letter-spacing: 0.04em;
   }
 
-  /* --------------------------------------------------------------------------
-   Otros: rejilla de cosméticos poseídos (wards, emotes, iconos)
-   ------------------------------------------------------------------------ */
   .cos-group {
     margin-bottom: 10px;
   }
@@ -1275,9 +1221,6 @@ body.skinfolio-page {
     margin: 10px 0 0;
   }
 
-  /* --------------------------------------------------------------------------
-   Actividad: bloques en panel (borde frío, sin esquinas forjadas)
-   ------------------------------------------------------------------------ */
   .act-block {
     background: var(--panel);
     border: 1px solid var(--line);
@@ -1297,7 +1240,6 @@ body.skinfolio-page {
     margin: 0;
   }
 
-  /* Evolución: minigráfica de líneas */
   .spark {
     position: relative;
     width: 100%;
@@ -1320,7 +1262,6 @@ body.skinfolio-page {
     font-size: 1.05rem;
   }
 
-  /* Adquisiciones recientes */
   .acq-list {
     list-style: none;
     margin: 0;
@@ -1356,7 +1297,6 @@ body.skinfolio-page {
     flex-shrink: 0;
   }
 
-  /* Últimas partidas */
   .match-list {
     list-style: none;
     margin: 0;
