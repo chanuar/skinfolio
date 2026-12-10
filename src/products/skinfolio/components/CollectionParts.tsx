@@ -494,7 +494,7 @@ function ChromaStone({
     <button
       className={`chroma ${owned ? 'chroma--owned' : 'chroma--locked'}`}
       style={cssVars({ '--c0': c0, '--c1': c1 })}
-      title={`${chroma.name}${owned ? '' : ' · no poseído'} — ver en grande`}
+      title={`${chroma.name}${owned ? '' : ' · no poseído'} · ver en grande`}
       aria-label={`${chroma.name}, ${owned ? 'poseído' : 'no poseído'}`}
       onClick={onOpen}
     >

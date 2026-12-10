@@ -113,7 +113,7 @@ export function SkinModal({
           key={bigSrc}
           className="modal__img"
           src={bigSrc}
-          alt={chroma ? `${skin.name} — chroma ${chroma.name}` : skin.name}
+          alt={chroma ? `${skin.name}, chroma ${chroma.name}` : skin.name}
           onError={() => setFailedSources((sources) => new Set([...sources, bigSrc]))}
         />
       </div>
