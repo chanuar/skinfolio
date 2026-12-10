@@ -9,7 +9,7 @@ const META = {
       'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/ahri/skins/skin27/images/ahri_splash_centered_27.jpg',
   },
   notFound: {
-    title: 'Página no encontrada — Skinfolio',
+    title: 'Página no encontrada | Skinfolio',
     description: 'La página que buscas no existe.',
     image: '/favicon.svg',
   },

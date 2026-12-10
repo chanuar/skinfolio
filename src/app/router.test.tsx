@@ -77,7 +77,7 @@ describe('Skinfolio router', () => {
 
     render(<RouterProvider router={router} />);
 
-    await waitFor(() => expect(document.title).toBe('Página no encontrada — Skinfolio'));
+    await waitFor(() => expect(document.title).toBe('Página no encontrada | Skinfolio'));
     expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
       'content',
       'noindex, nofollow',
