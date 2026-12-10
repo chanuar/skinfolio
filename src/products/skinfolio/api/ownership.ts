@@ -51,18 +51,7 @@ class SupabaseRestError extends Error {
   }
 }
 
-// Lectura de la colección desde Supabase (anon key, solo lectura garantizada por RLS).
-// Desde el collector v0.3 el ownership incluye además:
-//  - wallet ({RP, lol_blue_essence}) y flair (honor/retos) del jugador.
-//  - Valoración de la colección en RP (collectionValueRp / pricedOwnedCount).
-//  - offers: skins en oferta activa (rebaja con fecha de fin en el futuro).
-//  - matches: últimas partidas jugadas.
-//  - cosmetics: wards/emotes/iconos poseídos.
-//  - events: historial de adquisiciones (no iniciales).
-//  - syncHistory: evolución de skins/chromas a lo largo del tiempo.
-// Las tablas nuevas pueden no existir todavía (migración sin aplicar): sus
-// lecturas fallan de forma segura (null/[]) sin romper el ownership base.
-
+// Solo lectura con la clave publicable: RLS limita lo que el navegador puede leer.
 const URL = supabaseEnvironment.url;
 const KEY = supabaseEnvironment.publishableKey;
 
@@ -80,7 +69,7 @@ async function q<T extends object>(pathAndQuery: string, range?: string): Promis
   return res.json() as Promise<T[]>;
 }
 
-/** Lectura paginada (Supabase corta en 1000 filas por defecto). */
+// Supabase corta cada respuesta en 1000 filas por defecto.
 async function qAll<T extends object>(pathAndQuery: string, pageSize = 1000): Promise<T[]> {
   const rows: T[] = [];
   for (let offset = 0; ; offset += pageSize) {
@@ -96,6 +85,7 @@ async function optional<T>(promise: Promise<T>): Promise<OptionalResult<T>> {
   try {
     return { data: await promise, warning: null };
   } catch (error) {
+    // Tabla inexistente (migración sin aplicar): se trata como dato ausente, no como error.
     if (error instanceof SupabaseRestError && ['42P01', 'PGRST205'].includes(error.code ?? '')) {
       return { data: null, warning: null };
     }
@@ -105,8 +95,6 @@ async function optional<T>(promise: Promise<T>): Promise<OptionalResult<T>> {
     };
   }
 }
-
-// ── Normalizadores: convierten filas de Supabase (snake_case) en el modelo de UI. ──────
 
 const normalizePrice = (r: PriceRow): PriceEntry => ({
   skinId: r.skin_id ?? null,
@@ -147,7 +135,6 @@ const normalizeWallet = (wallet: WalletRow | null): Wallet | null =>
       }
     : null;
 
-/** A partir de precios normalizados: valor de la colección y ofertas activas. */
 function priceDerived(entries: PriceEntry[]) {
   let collectionValueRp = 0;
   let pricedOwnedCount = 0;
@@ -160,19 +147,16 @@ function priceDerived(entries: PriceEntry[]) {
   const now = Date.now();
   const offers = entries
     .filter((e) => e.saleEndsAt != null && new Date(e.saleEndsAt).getTime() > now)
-    // No poseídas primero, luego mayor descuento.
     .sort((a, b) => Number(a.owned) - Number(b.owned) || b.discount - a.discount);
   return { collectionValueRp, pricedOwnedCount, offers };
 }
 
-/** Ordena partidas por fecha desc y recorta a las 12 más recientes. */
 const topMatches = (list: Match[]): Match[] =>
   list
     .slice()
     .sort((a, b) => new Date(b.playedAt).getTime() - new Date(a.playedAt).getTime())
     .slice(0, 12);
 
-/** Filas de owned_cosmetics → { wards, emotes, icons } como Sets de ids. */
 const cosmeticsFromRows = (rows: CosmeticRow[] | null) => {
   const wards = new Set<number>(),
     emotes = new Set<number>(),
@@ -185,7 +169,6 @@ const cosmeticsFromRows = (rows: CosmeticRow[] | null) => {
   return { wards, emotes, icons };
 };
 
-/** Reads the required collection plus optional, migration-dependent sections. */
 export async function fetchOwnership(): Promise<{
   ownership: Ownership | null;
   warning: string | null;
@@ -258,7 +241,6 @@ export async function fetchOwnership(): Promise<{
       ),
       lastSyncAt: lastRun[0]?.ran_at ?? null,
       loot: lastRun[0]?.loot ?? null,
-      // ── Datos v0.3 ──
       wallet: normalizeWallet(lastRun[0]?.wallet ?? null),
       flair: profiles[0]?.flair ?? null,
       collectionValueRp,

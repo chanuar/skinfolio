@@ -25,7 +25,6 @@ function flag(value: unknown): boolean {
   return value;
 }
 
-/** Keep only fields used by the collection, validating upstream and cached responses. */
 export function compactSkins(data: unknown) {
   const entries = Object.values(record(data));
   if (!entries.length) throw new Error('El catálogo está vacío');

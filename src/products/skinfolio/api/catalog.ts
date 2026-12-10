@@ -6,11 +6,9 @@ type RawWard = { id: number; name: string; wardImagePath: string };
 type RawEmote = { id: number; name?: string; inventoryIcon: string };
 type RawIcon = { id: number; title?: string; imagePath: string };
 
-// Catálogo público de skins y campeones desde Community Dragon.
 // El catálogo NO vive en nuestra base de datos: aquí está siempre al día
 // con el último parche y las imágenes se sirven desde su CDN.
 
-/** Convierte rutas tipo "/lol-game-data/assets/v1/..." en URLs absolutas del CDN. */
 export function assetUrl(path: string | null | undefined) {
   if (!path) return '';
   return BASE + path.toLowerCase().replace(/^\/lol-game-data\/assets/, '');
@@ -38,10 +36,6 @@ export function rarityInfo(key: string) {
   return RARITIES[key as keyof typeof RARITIES] ?? RARITIES.kNoRarity;
 }
 
-/**
- * Descarga y normaliza el catálogo.
- * @returns {{ champions: Array<{id,name}>, skinsByChampion: Map<number, Array>, skinById: Map<number, object>, totals: object }}
- */
 async function fetchSkins() {
   if (import.meta.env.PROD) {
     try {
@@ -64,7 +58,7 @@ export async function fetchCatalog(): Promise<Catalog> {
   ]);
   if (!champsRes.ok) throw new Error('No se pudo descargar el catálogo de Community Dragon');
 
-  const champsRaw = (await champsRes.json()) as RawChampion[]; // array [{ id, name, alias }]
+  const champsRaw = (await champsRes.json()) as RawChampion[];
 
   const champions = champsRaw
     .filter((c) => c.id > 0)
@@ -73,11 +67,11 @@ export async function fetchCatalog(): Promise<Catalog> {
 
   const skinsByChampion: Catalog['skinsByChampion'] = new Map(champions.map((c) => [c.id, []]));
   const skinById: Catalog['skinById'] = new Map();
-  const chromaById: Catalog['chromaById'] = new Map(); // chromaId → { skin, chroma } (línea temporal, modal)
+  const chromaById: Catalog['chromaById'] = new Map();
   const championById = new Map(champions.map((c) => [c.id, c]));
 
   for (const raw of Object.values(skinsRaw)) {
-    if (raw.isBase) continue; // la skin base no cuenta para la colección
+    if (raw.isBase) continue;
     const championId = Math.floor(raw.id / 1000);
     if (!skinsByChampion.has(championId)) continue;
     const skin = {
@@ -114,10 +108,6 @@ export async function fetchCatalog(): Promise<Catalog> {
   };
 }
 
-/**
- * Catálogo de cosméticos (wards, emotes, iconos). Se carga bajo demanda
- * — solo cuando se abre la pestaña Otros — y se cachea la promesa.
- */
 let cosmeticsCatalogPromise: Promise<{
   wards: Map<number, { id: number; name: string; image: string }>;
   emotes: Map<number, { id: number; name: string; image: string }>;
