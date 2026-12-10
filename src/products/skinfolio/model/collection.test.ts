@@ -96,6 +96,20 @@ describe('Skinfolio collection model', () => {
         section.skins.map((skin) => skin.id),
       ),
     ).toEqual([1]));
+  it('counts completion over every champion skin, not only the filtered ones', () =>
+    expect(
+      buildSkinSections(catalog, ownership, { ...filters, view: 'missing' }).map(
+        ({ champ, skins, ownedCount, total }) => ({
+          champ: champ.id,
+          skins: skins.map((skin) => skin.id),
+          ownedCount,
+          total,
+        }),
+      ),
+    ).toEqual([
+      { champ: 1, skins: [2], ownedCount: 1, total: 2 },
+      { champ: 2, skins: [3], ownedCount: 0, total: 1 },
+    ]));
   it('applies rarity and legacy flags', () =>
     expect(
       buildSkinSections(catalog, ownership, {
