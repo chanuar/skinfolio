@@ -22,8 +22,6 @@ const cssVars = (vars: Record<`--${string}`, string | undefined>) => vars as Css
 
 const titleCase = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : s);
 
-/* ------------------------------------------------------------------ */
-
 export function Header({
   profile,
   lastSyncAt,
@@ -82,8 +80,6 @@ export function relativeTime(iso: string) {
   if (hours < 48) return `hace ${hours} h`;
   return `hace ${Math.round(hours / 24)} días`;
 }
-
-/* ------------------------------------------------------------------ */
 
 export function StatsVault({
   ownedCount,
@@ -187,8 +183,6 @@ export function StatsVault({
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ */
 
 const VIEWS: [CollectionView, string][] = [
   ['all', 'Todo'],
@@ -344,8 +338,6 @@ export function Controls({
   );
 }
 
-/* ------------------------------------------------------------------ */
-
 function LockIcon() {
   return (
     <svg
@@ -432,8 +424,6 @@ export function SkinCard({
   );
 }
 
-/* ------------------------------------------------------------------ */
-
 export function ChampionSection({
   champion,
   skins,
@@ -489,9 +479,6 @@ export function ChampionSection({
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Vista de chromas: una carta por skin, con sus chromas como gemas    */
 
 function ChromaStone({
   chroma,

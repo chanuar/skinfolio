@@ -5,9 +5,6 @@ import type { Ownership } from '../model/types';
 
 type AssetUrl = (path: string | null | undefined) => string;
 
-/* ------------------------------------------------------------------ */
-/* Otros: cosméticos poseídos (wards, emotes, iconos), carga diferida  */
-
 const COSMETIC_GROUPS: [keyof Ownership['cosmetics'], string][] = [
   ['wards', 'Wards'],
   ['emotes', 'Emotes'],

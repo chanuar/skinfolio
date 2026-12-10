@@ -65,8 +65,6 @@ const EMPTY_OWNERSHIP: Ownership = {
   masteryByChampion: new Map(),
   lastSyncAt: null,
   loot: null,
-  // Contrato v0.3: cartera, distinciones, valor de tienda, ofertas, partidas,
-  // cosméticos, actividad e histórico de sincronizaciones.
   wallet: null,
   flair: null,
   collectionValueRp: 0,
@@ -111,7 +109,6 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
   const toggleFlag = (key: 'legacy' | 'withChromas') =>
     setFlags((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  // Totales por rareza para la estantería de gemas
   const byRarity = useMemo(() => rarityTotals(catalog, ownership), [catalog, ownership]);
 
   const chromasTotal = useMemo(() => chromaTotal(catalog), [catalog]);

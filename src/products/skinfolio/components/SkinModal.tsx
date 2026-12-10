@@ -7,9 +7,6 @@ type AssetUrl = (path: string | null | undefined) => string;
 type CssVars = CSSProperties & Record<`--${string}`, string | undefined>;
 const cssVars = (vars: Record<`--${string}`, string | undefined>) => vars as CssVars;
 
-/* ------------------------------------------------------------------ */
-/* Modal: splash en grande + galería de chromas                        */
-
 export function SkinModal({
   skin,
   initialChromaId,

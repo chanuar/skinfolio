@@ -2,9 +2,6 @@ import { championIconUrl } from '../api/catalog';
 import type { Catalog, Match, OwnershipEvent, SyncPoint } from '../model/types';
 import { relativeTime } from './CollectionParts';
 
-/* ------------------------------------------------------------------ */
-/* Actividad: evolución + adquisiciones + últimas partidas             */
-
 const QUEUES: Record<number, string> = {
   420: 'Solo/Dúo',
   440: 'Flex',

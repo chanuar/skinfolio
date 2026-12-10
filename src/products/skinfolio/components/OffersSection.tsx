@@ -4,9 +4,6 @@ import { SkinCard } from './CollectionParts';
 type AssetUrl = (path: string | null | undefined) => string;
 type OpenSkin = (skin: Skin, chromaId?: number | null) => void;
 
-/* ------------------------------------------------------------------ */
-/* Ofertas: rejilla de skins en promoción, reutiliza SkinCard          */
-
 export function OffersSection({
   offers,
   catalog,
