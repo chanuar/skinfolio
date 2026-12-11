@@ -1,35 +1,30 @@
-# ![Skinfolio — A League of Legends collection](assets/collection-header.svg)
+# ![Skinfolio · A League of Legends collection](assets/collection-header.svg)
 
-Which skin would finish a champion's collection? Is anything on sale for my mains?
-Skinfolio lets me browse my League of Legends collection with those questions in mind,
-right down to the color of Hwei's paintbrush.
+Which skin would complete a champion's collection? Is anything on sale for my mains?
+I built Skinfolio to answer those questions and keep track of individual color variants.
 
 **[Explore the collection ↗](https://skinfolio.chanuar.com/)** · [Run it locally](#run-locally)
 
 ## From splash art to Rose Quartz
 
-Open **Winterblessed Hwei** and the splash painting fills the card. Beneath it are nine
-chromas, each a different color variant of the same skin. Pick **Rose Quartz** and the
-painting gives way to the pink in-game model. The gold ownership label follows the
-selection, so you can check the skin and each chroma separately.
+Search for `Hwei`, open **Winterblessed Hwei** and pick **Rose Quartz** from the nine
+chromas beneath the painting. The card switches to the pink in-game model. Look at
+the gold label to check whether I own that particular color.
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/hwei-detail-stacked.webp">
   <img src="assets/hwei-detail.webp" alt="Two views of Winterblessed Hwei. The original shows the blue splash painting. Selecting the Rose Quartz swatch shows the pink character model and its owned status.">
 </picture>
 
-Try it in the Spanish interface: search for `Hwei`, open `Winterblessed Hwei`, then
-select `Rose Quartz`. The arrow keys move between skins; Escape returns to the card.
+The interface is in Spanish. Use the arrow keys to browse skins and Escape to return to the collection.
 
 ## What should I look at next?
 
-| In the collection       | What earns a place there                                                                                         |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **One skin to go**      | A champion I already own skins for and whose set is missing exactly one. Open the selection to see the gaps.     |
-| **New arrivals**        | The eight most recent distinct skin acquisitions that are still in the collection, when that many are available. |
-| **Offers for my mains** | Current offers on skins I still need for my five highest-mastery champions with recorded mastery.                |
+- **One skin to go** shows champions I collect with exactly one skin missing. Open a champion to see the gap.
+- **New arrivals** shows up to eight of the most recently acquired skins I still own, with duplicates removed.
+- **Offers for my mains** checks sales for unowned skins on my five highest-mastery champions with recorded mastery.
 
-These selections come from the same collection you browse. The [selection rules](src/products/skinfolio/model/collection.ts) show how acquisition dates, mastery and ownership decide what appears.
+[See how the highlights are selected](src/products/skinfolio/model/collection.ts)
 
 ## How a card gets its color
 
