@@ -117,6 +117,15 @@ describe('Skinfolio router', () => {
       const schemas = document.head.querySelectorAll('script[type="application/ld+json"]');
       expect(schemas).toHaveLength(home ? 1 : 0);
       if (home) {
+        const descriptions = document.head.querySelectorAll<HTMLMetaElement>(
+          'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]',
+        );
+        expect(descriptions).toHaveLength(3);
+        for (const tag of descriptions) {
+          expect(tag.content).toBe(
+            'Explora la colección de skins de League of Legends de Carlos Chanuar. Compara chromas por campeón y consulta los precios del Emporium en esencia azul.',
+          );
+        }
         expect(JSON.parse(schemas[0]!.textContent!)).toEqual({
           '@context': 'https://schema.org',
           '@type': 'WebSite',

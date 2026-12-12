@@ -52,7 +52,7 @@ export async function loader(): Promise<SkinfolioRouteData> {
     return {
       catalog: catalogResult.value,
       ownership: null,
-      warning: `No se pudo leer tu colección de Supabase (${message}).`,
+      warning: `No se pudo cargar la colección (${message}).`,
     };
   }
   return { catalog: catalogResult.value, ...ownershipResult.value };
@@ -244,8 +244,8 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
                 {discovery === 'almost'
                   ? 'Skins que faltan para completar un campeón'
                   : discovery === 'recent'
-                    ? 'Tus últimas incorporaciones'
-                    : 'Ofertas para tus cinco campeones con más maestría'}
+                    ? 'Últimas incorporaciones'
+                    : 'Ofertas de los cinco campeones con más maestría'}
               </span>
               <button type="button" onClick={() => selectDiscovery(null)}>
                 Ver toda la colección ×

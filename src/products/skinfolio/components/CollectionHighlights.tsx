@@ -17,7 +17,7 @@ export function CollectionShowcase({
     <section className="showcase" aria-labelledby="showcase-title">
       <div className="showcase__heading">
         <h2 id="showcase-title">Las joyas de la colección</h2>
-        <p>Skins de tus campeones con más maestría</p>
+        <p>Skins de los campeones con más maestría</p>
       </div>
       <div className="showcase__grid">
         {featured.map(({ champ, skin }, index) => (
@@ -71,28 +71,28 @@ export function CollectionDiscoveries({
       title: 'A una skin de completar',
       count: almostComplete.length,
       text: missing
-        ? `${missing.champ.name}: ${missing.ownedCount} de ${missing.total}. Descubre cuál falta.`
-        : 'Tus próximas colecciones completas aparecerán aquí.',
+        ? `${missing.champ.name} · ${missing.ownedCount} de ${missing.total}. Descubre cuál falta.`
+        : 'Ningún campeón está a una skin de completar la colección.',
     },
     {
       value: 'recent',
       title: 'Últimas incorporaciones',
       count: recentIds.length,
       text: recentIds.length
-        ? 'Vuelve a ver las últimas skins que se han sumado a tu colección.'
+        ? 'Vuelve a ver las últimas skins añadidas a la colección.'
         : 'Aparecerán cuando haya nuevas adquisiciones registradas.',
     },
     {
       value: 'offers',
-      title: 'Ofertas para tus mains',
+      title: 'Ofertas destacadas',
       count: favouriteOffers.length,
       text: favouriteOffers.length
-        ? 'Skins que te faltan de tus cinco campeones con más maestría.'
-        : 'Ahora no hay ofertas de skins que te falten para tus cinco campeones con más maestría.',
+        ? 'Skins sin desbloquear de los cinco campeones con más maestría.'
+        : 'No hay ofertas de skins sin desbloquear para los cinco campeones con más maestría.',
     },
   ];
   return (
-    <nav className="discoveries" aria-label="Descubre tu colección">
+    <nav className="discoveries" aria-label="Explora la colección">
       {choices.map(({ value, title, count, text }) => (
         <button
           type="button"

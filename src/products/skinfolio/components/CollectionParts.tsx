@@ -187,8 +187,8 @@ export function StatsVault({
 
 const VIEWS: [CollectionView, string][] = [
   ['all', 'Todo'],
-  ['owned', 'Poseído'],
-  ['missing', 'Me falta'],
+  ['owned', 'En la colección'],
+  ['missing', 'Sin desbloquear'],
 ];
 
 const TABS: [CollectionMode, string][] = [
@@ -327,7 +327,7 @@ export function Controls({
               className={`chip ${flags.withChromas ? 'chip--active' : ''}`}
               aria-pressed={flags.withChromas}
               onClick={() => onToggleFlag('withChromas')}
-              title="Solo skins que existen con chromas en el catálogo (los tengas o no)"
+              title="Skins con chromas disponibles en el catálogo"
             >
               <span aria-hidden="true">◈</span> Tiene chromas
             </button>
@@ -374,7 +374,7 @@ export function SkinCard({
   // so the accessible name has to state them for screen readers.
   const label =
     `${skin.name}, ${rarity.label}${skin.isLegacy ? ', Legacy' : ''}, ` +
-    `${owned ? 'en tu colección' : 'no poseída'}` +
+    `${owned ? 'en la colección' : 'sin desbloquear'}` +
     (offer
       ? `, en oferta a ${offer.saleRp} RP, antes ${offer.rp} RP, ${offer.discount}% de descuento`
       : '') +
@@ -382,7 +382,7 @@ export function SkinCard({
   return (
     <article
       className={`skin ${owned ? 'skin--owned' : 'skin--locked'}`}
-      title={`${skin.name} · ${rarity.label}${skin.isLegacy ? ' · Legacy' : ''}${owned ? '' : ' · no poseída'}`}
+      title={`${skin.name} · ${rarity.label}${skin.isLegacy ? ' · Legacy' : ''}${owned ? '' : ' · sin desbloquear'}`}
       role="button"
       tabIndex={0}
       aria-label={label}
@@ -446,7 +446,7 @@ export function ChampionSection({
   onOpen: OpenSkin;
 }) {
   // ownedCount/total cover ALL of the champion's skins, not the filtered ones,
-  // so "complete" does not light up when filtering by "Poseído".
+  // so "complete" does not light up when filtering by ownership.
   const complete = ownedCount === total && total > 0;
   return (
     <section className="champ">
@@ -495,8 +495,8 @@ function ChromaStone({
     <button
       className={`chroma ${owned ? 'chroma--owned' : 'chroma--locked'}`}
       style={cssVars({ '--c0': c0, '--c1': c1 })}
-      title={`${chroma.name}${owned ? '' : ' · no poseído'} · ver en grande`}
-      aria-label={`${chroma.name}, ${owned ? 'poseído' : 'no poseído'}${price ? ', ' + price : ''}`}
+      title={`${chroma.name}${owned ? '' : ' · sin desbloquear'} · ver en grande`}
+      aria-label={`${chroma.name}, ${owned ? 'en la colección' : 'sin desbloquear'}${price ? ', ' + price : ''}`}
       onClick={onOpen}
     >
       <span className="chroma__stone" aria-hidden="true" />
@@ -556,7 +556,7 @@ export function ChromaCard({
             />
           ))}
         </div>
-        {skinOwned === false && <div className="chromacard__note">Skin no poseída</div>}
+        {skinOwned === false && <div className="chromacard__note">Skin sin desbloquear</div>}
       </div>
     </article>
   );

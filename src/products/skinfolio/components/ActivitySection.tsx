@@ -113,9 +113,7 @@ export function ActivitySection({
             ))}
           </ul>
         ) : (
-          <p className="act-muted">
-            Aquí aparecerá cada skin nueva que consigas a partir de ahora.
-          </p>
+          <p className="act-muted">Aquí aparecerán las próximas incorporaciones a la colección.</p>
         )}
       </div>
 

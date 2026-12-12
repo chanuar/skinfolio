@@ -21,10 +21,7 @@ export function OffersSection({
 }) {
   if (offers.length === 0) {
     return (
-      <div className="empty">
-        No hay datos de ofertas todavía. Sincroniza con el collector v0.3 para traer los precios de
-        la tienda.
-      </div>
+      <div className="empty">No hay ofertas de skins disponibles en la última sincronización.</div>
     );
   }
   // Offers arrive presorted: unowned first, then deepest discount.

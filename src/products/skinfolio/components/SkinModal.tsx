@@ -137,7 +137,7 @@ export function SkinModal({
             )}
           </h3>
           <span className={`pill ${selectedOwned ? 'pill--owned' : 'pill--locked'}`}>
-            {selectedOwned ? 'En tu colección' : chroma ? 'No poseído' : 'No poseída'}
+            {selectedOwned ? 'En la colección' : 'Sin desbloquear'}
           </span>
         </div>
 
@@ -171,8 +171,8 @@ export function SkinModal({
                       setFailedSources(new Set());
                       setSelection({ skinId: skin.id, chromaId: c.id });
                     }}
-                    title={`${c.name}${owned ? '' : ' · no poseído'}`}
-                    aria-label={`${c.name}, ${owned ? 'poseído' : 'no poseído'}`}
+                    title={`${c.name}${owned ? '' : ' · sin desbloquear'}`}
+                    aria-label={`${c.name}, ${owned ? 'en la colección' : 'sin desbloquear'}`}
                     aria-pressed={selectedId === c.id}
                   >
                     <span className="stone__shape" />

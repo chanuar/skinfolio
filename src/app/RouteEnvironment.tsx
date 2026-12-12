@@ -5,7 +5,7 @@ const META = {
   skinfolio: {
     title: 'Skinfolio | Colección de skins de League of Legends',
     description:
-      'Mi colección de skins de League of Legends: skins y chromas por campeón y rareza, ofertas de la tienda y progreso de la colección.',
+      'Explora la colección de skins de League of Legends de Carlos Chanuar. Compara chromas por campeón y consulta los precios del Emporium en esencia azul.',
     image: '/og.jpg',
   },
   notFound: {

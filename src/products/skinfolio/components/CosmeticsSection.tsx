@@ -84,7 +84,7 @@ export function CosmeticsSection({
           </div>
         );
       })}
-      <p className="cos-foot">Se muestran solo los que posees.</p>
+      <p className="cos-foot">Solo se muestran los cosméticos de la colección.</p>
     </section>
   );
 }
