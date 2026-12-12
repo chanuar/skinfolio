@@ -91,10 +91,6 @@ body.skinfolio-page {
     padding: 0 20px 80px;
   }
 
-  .loading {
-    padding: 64px 0;
-  }
-
   .project-credit {
     display: flex;
     flex-wrap: wrap;
@@ -106,17 +102,25 @@ body.skinfolio-page {
     font-size: 0.8rem;
   }
 
-  .loading h1 {
+  .collection-intro .project-credit {
+    align-items: baseline;
+  }
+  .collection-intro h1 {
     color: var(--gold);
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    margin: 12px 0;
+    font-size: clamp(1.45rem, 3vw, 1.8rem);
+    margin: 0;
+    line-height: 1.25;
+    text-wrap: balance;
   }
-
-  .loading [role='status'] {
-    border-top: 1px solid var(--line);
-    margin-top: 32px;
-    padding-top: 20px;
+  .collection-intro h1 span {
+    color: var(--parchment);
+    font-size: 0.72em;
+    font-weight: 500;
+  }
+  .collection-intro p {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
     color: var(--muted);
   }
 
@@ -700,6 +704,10 @@ body.skinfolio-page {
     box-shadow: 0 0 14px rgba(200, 170, 110, 0.3);
   }
 
+  .collection-intro + .loading {
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+  }
   .loading {
     text-align: center;
     color: var(--muted);
@@ -708,6 +716,11 @@ body.skinfolio-page {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     font-size: 0.85rem;
+  }
+  @media (scripting: none) {
+    .loading {
+      display: none;
+    }
   }
   .loading::before {
     content: '';

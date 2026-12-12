@@ -38,12 +38,12 @@ export function Header({
         <img className="header__icon" src={profileIconUrl(profile.profileIconId)} alt="" />
       )}
       <div>
-        <h1 className="header__name">
-          {profile ? profile.gameName : 'Skinfolio'}
+        <p className="header__name">
+          {profile ? profile.gameName : 'Catálogo de skins'}
           {profile?.tagLine && <span className="header__tag"> #{profile.tagLine}</span>}
-        </h1>
+        </p>
         <div className="header__meta">
-          {profile ? `Nivel ${profile.level}` : 'Colección de skins'}
+          {profile && `Nivel ${profile.level}`}
           {lastSyncAt && (
             <>
               <span className="dot" aria-hidden="true">

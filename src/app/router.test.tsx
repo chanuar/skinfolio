@@ -1,15 +1,36 @@
 import { readFileSync } from 'node:fs';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryRouter, matchRoutes, RouterProvider } from 'react-router';
 import { NotFound } from './NotFound';
 import { RouteEnvironment } from './RouteEnvironment';
 import { routes } from './router';
 
+vi.mock('../shared/config/supabase', () => ({
+  supabaseEnvironment: { configured: true, url: 'https://example.invalid', publishableKey: 'mock' },
+}));
+
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   document.head.replaceChildren();
 });
+
+const heading = 'Skinfolio · Skins y chromas de League of Legends';
+
+function checkCollectionIntro() {
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(heading);
+  expect(screen.getByRole('link', { name: 'Saltar al contenido' })).toHaveAttribute(
+    'href',
+    '#main-content',
+  );
+  expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
+  expect(screen.getByRole('main')).toHaveAttribute('tabindex', '-1');
+  expect(screen.getByRole('link', { name: 'Carlos Chanuar' })).toHaveAttribute(
+    'href',
+    'https://chanuar.com',
+  );
+}
 
 describe('Skinfolio router', () => {
   it('shows an accessible initial surface while data is pending', () => {
@@ -22,11 +43,44 @@ describe('Skinfolio router', () => {
       },
     ]);
     render(<RouterProvider router={router} />);
-    expect(screen.getByRole('heading', { name: 'Skinfolio' })).toBeInTheDocument();
-    expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
+    checkCollectionIntro();
+    const html = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html');
+    expect(html.querySelector('h1')?.textContent?.trim().replace(/\s+/g, ' ')).toBe(heading);
+    const intro = html
+      .querySelector('.collection-intro p')!
+      .textContent!.trim()
+      .replace(/\s+/g, ' ');
+    expect(document.querySelector('.collection-intro p')).toHaveTextContent(intro);
     expect(screen.getByRole('status')).toHaveTextContent('Cargando catálogo y colección');
     router.dispose();
   });
+  it('keeps the introduction available when the catalog fails and recovers on retry', async () => {
+    let online = false;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (!online) return new Response(null, { status: 503 });
+        if (url.endsWith('champion-summary.json')) return Response.json([{ id: 1, name: 'Annie' }]);
+        if (url.endsWith('skins.json') || url === '/api/skins')
+          return Response.json({ 1001: { id: 1001, name: 'Goth Annie' } });
+        if (url.includes('/profiles?')) return Response.json([{ game_name: 'Player', level: 10 }]);
+        return Response.json([]);
+      }),
+    );
+    const router = createMemoryRouter(routes);
+    render(<RouterProvider router={router} />);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No se ha podido cargar el catálogo',
+    );
+    checkCollectionIntro();
+    online = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Volver a cargar el catálogo' }));
+    expect(await screen.findByRole('button', { name: /Goth Annie/ })).toBeInTheDocument();
+    expect(screen.getByText('Player')).toBeInTheDocument();
+    checkCollectionIntro();
+    router.dispose();
+  });
+
   it('owns the hostname root and catches unknown routes', () => {
     expect(matchRoutes(routes, '/')?.at(-1)?.route.index).toBe(true);
     expect(matchRoutes(routes, '/missing')?.at(-1)?.route.path).toBe('*');

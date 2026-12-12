@@ -1,7 +1,8 @@
 import { useDeferredValue, useMemo, useRef, useState } from 'react';
-import { useLoaderData, useRevalidator, useRouteError } from 'react-router';
+import { useLoaderData, useRevalidator } from 'react-router';
 import { fetchCatalog, assetUrl } from '../api/catalog';
 import { fetchOwnership } from '../api/ownership';
+import { CollectionMain } from '../components/CollectionMain';
 import {
   Header,
   StatsVault,
@@ -179,18 +180,7 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
 
   return (
     <div className="app">
-      <a className="skinfolio-skip" href="#main-content">
-        Saltar al contenido
-      </a>
-      <main id="main-content" tabIndex={-1}>
-        <p className="project-credit">
-          Skinfolio · Colección de League of Legends
-          <span>
-            Un proyecto de <a href="https://chanuar.com">Carlos Chanuar</a>
-            {' · '}
-            <a href="https://github.com/chanuar/skinfolio">Ver código</a>
-          </span>
-        </p>
+      <CollectionMain>
         <Header
           profile={ownership.profile}
           lastSyncAt={ownership.lastSyncAt}
@@ -361,7 +351,7 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
             catalog={catalog}
           />
         )}
-      </main>
+      </CollectionMain>
 
       {modal && (
         <SkinModal
@@ -389,16 +379,22 @@ export function Component() {
 }
 
 export function ErrorBoundary() {
-  const error = useRouteError() as Error;
   const revalidator = useRevalidator();
   return (
-    <main id="main-content" className="app" tabIndex={-1}>
-      <div className="notice" role="alert">
-        <strong>Algo ha fallado:</strong> {error.message}.{' '}
-        <button type="button" onClick={() => revalidator.revalidate()}>
-          Reintentar
-        </button>
-      </div>
-    </main>
+    <div className="app">
+      <CollectionMain>
+        <div className="notice" role="alert">
+          <strong>No se ha podido cargar el catálogo de skins.</strong> Vuelve a intentarlo en unos
+          instantes.
+          <button
+            type="button"
+            onClick={() => revalidator.revalidate()}
+            disabled={revalidator.state !== 'idle'}
+          >
+            {revalidator.state === 'idle' ? 'Volver a cargar el catálogo' : 'Cargando…'}
+          </button>
+        </div>
+      </CollectionMain>
+    </div>
   );
 }
