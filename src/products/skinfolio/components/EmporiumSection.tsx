@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { assetUrl } from '../api/catalog';
-import { fetchEmporium } from '../api/ownership';
-import { activeEmporium, emporiumSkins, essencePrice, type EmporiumView } from '../model/emporium';
-import type { Catalog, EmporiumGroup, Ownership, Skin } from '../model/types';
+import { emporiumSkins, essencePrice, type EmporiumView } from '../model/emporium';
+import type { Catalog, Ownership, Skin } from '../model/types';
 import { ChromaCard } from './CollectionParts';
 
 const views: [EmporiumView, string][] = [
@@ -13,56 +12,25 @@ const views: [EmporiumView, string][] = [
 const noChromas = new Set<number>();
 
 export function EmporiumSection({
+  prices,
+  endsAt,
   catalog,
   ownership,
   query,
   onOpen,
 }: {
+  prices: ReadonlyMap<number, number>;
+  endsAt: number;
   catalog: Catalog;
   ownership: Ownership | null;
   query: string;
   onOpen: (skin: Skin, chromaId: number | null, sequence: Skin[]) => void;
 }) {
   const [view, setView] = useState<EmporiumView>(ownership ? 'first' : 'all');
-  const [groups, setGroups] = useState<EmporiumGroup[] | 'error' | null>(null);
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    let cancelled = false;
-    fetchEmporium().then(
-      (data) => {
-        if (!cancelled) setGroups(data);
-      },
-      () => {
-        if (!cancelled) setGroups('error');
-      },
-    );
-    const timer = setInterval(() => setNow(Date.now()), 60000);
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  }, []);
-  const { prices, endsAt } = useMemo(
-    () => activeEmporium(Array.isArray(groups) ? groups : [], now),
-    [groups, now],
-  );
   const skins = useMemo(
-    () => (prices.size ? emporiumSkins(catalog, ownership, view, query, prices) : []),
+    () => emporiumSkins(catalog, ownership, view, query, prices),
     [prices, catalog, ownership, view, query],
   );
-  if (groups === null)
-    return (
-      <p className="empty" role="status">
-        Cargando el Emporium…
-      </p>
-    );
-  if (groups === 'error')
-    return (
-      <p className="empty" role="alert">
-        No se pudieron cargar las ofertas del Emporium.
-      </p>
-    );
-  if (!prices.size) return <p className="empty">El Emporium de esencia azul está cerrado.</p>;
   const closingDate = new Date(endsAt).toLocaleString('es', {
     dateStyle: 'long',
     timeStyle: 'short',

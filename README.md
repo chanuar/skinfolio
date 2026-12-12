@@ -28,16 +28,19 @@ The interface is in Spanish. Use the arrow keys to browse skins and Escape to re
 
 ## Essence Emporium
 
-The Emporium tab opens on owned skins with no unlocked chromas, including colors
-outside the sale when checking ownership. Switch to all owned skins or browse the
-whole sale. Like the rest of the collection, the tab excludes base skins.
+The Emporium tab appears only while offers are active. It opens on owned skins
+with no unlocked chromas, counting colors outside the sale when checking ownership.
+Switch to all owned skins or browse the whole sale. Like the rest of the
+collection, the tab excludes base skins.
 
 The local collector (v0.4 or newer) updates the Emporium alongside ownership.
 Apply its `supabase/migration-003.sql` once. The collector calls `sync_emporium`
 to replace the current offers in one transaction. Each row in `emporium_chromas`
-holds one chroma's ID, price and sale window. Opening the tab reads the
+holds one chroma's ID, price and sale window. The collection reads the
 `emporium_prices` view, which groups IDs by price and dates. Offers expire on
-their own even if the client is offline. Future events need only a normal sync.
+their own even if the client is offline. Skinfolio checks for new offers on
+return to the page and every five minutes while visible. Future events need
+only a normal sync.
 
 ## How a card gets its color
 

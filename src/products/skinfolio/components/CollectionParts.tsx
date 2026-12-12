@@ -213,6 +213,7 @@ export function Controls({
   onToggleRarity,
   flags,
   onToggleFlag,
+  showEmporium,
   offersCount = 0,
 }: {
   mode: CollectionMode;
@@ -227,9 +228,11 @@ export function Controls({
   onToggleRarity: (rarity: string) => void;
   flags: { legacy: boolean; withChromas: boolean };
   onToggleFlag: (flag: 'legacy' | 'withChromas') => void;
+  showEmporium: boolean;
   offersCount?: number;
 }) {
   const showFilters = mode === 'skins' || mode === 'chromas';
+  const tabs = TABS.filter(([value]) => value !== 'emporium' || showEmporium);
   const showSearch = showFilters || mode === 'otros' || mode === 'emporium';
   const searchLabel =
     mode === 'otros'
@@ -242,7 +245,7 @@ export function Controls({
       <div className="controls">
         <div className="controls__row">
           <div className="tabs" role="group" aria-label="Tipo de colección">
-            {TABS.map(([value, label]) => (
+            {tabs.map(([value, label]) => (
               <button
                 key={value}
                 className={`tab ${mode === value ? 'tab--active' : ''}`}

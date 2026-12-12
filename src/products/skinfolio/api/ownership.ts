@@ -96,7 +96,7 @@ export async function fetchEmporium(): Promise<EmporiumGroup[]> {
     price_ea: number;
     chroma_ids: number[];
   }>(
-    'emporium_prices?select=starts_at,ends_at,price_ea,chroma_ids&order=starts_at,ends_at,price_ea',
+    'emporium_prices?select=starts_at,ends_at,price_ea,chroma_ids&ends_at=gt.now&order=starts_at,ends_at,price_ea',
   );
   return rows.map((row) => {
     const startsAt = Date.parse(row.starts_at);

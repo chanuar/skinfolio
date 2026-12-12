@@ -14,6 +14,7 @@ import { ActivitySection } from '../components/ActivitySection';
 import { CosmeticsSection } from '../components/CosmeticsSection';
 import { OffersSection } from '../components/OffersSection';
 import { EmporiumSection } from '../components/EmporiumSection';
+import { useEmporium } from './useEmporium';
 import { SkinModal } from '../components/SkinModal';
 import {
   CollectionShowcase,
@@ -100,6 +101,13 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
     null,
   );
   const closeModal = () => setModal(null);
+  const emporium = useEmporium(() => {
+    if (mode !== 'emporium') return;
+    setMode('skins');
+    setQuery('');
+    closeModal();
+    requestAnimationFrame(() => resultsRef.current?.focus({ preventScroll: true }));
+  });
 
   const toggleRarity = (key: string) =>
     setRarities((prev) => {
@@ -256,6 +264,7 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
 
         <Controls
           mode={mode}
+          showEmporium={!!emporium}
           onMode={(value) => {
             if (value !== mode && (value === 'emporium' || mode === 'emporium')) setQuery('');
             setMode(value);
@@ -314,8 +323,10 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
             />
           ))}
 
-        {mode === 'emporium' && (
+        {mode === 'emporium' && emporium && (
           <EmporiumSection
+            prices={emporium.prices}
+            endsAt={emporium.endsAt}
             catalog={catalog}
             ownership={initialData.ownership}
             query={deferredQuery}

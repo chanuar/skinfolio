@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryRouter, matchRoutes, RouterProvider } from 'react-router';
 import { NotFound } from './NotFound';
@@ -12,6 +12,7 @@ vi.mock('../shared/config/supabase', () => ({
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   document.head.replaceChildren();
 });
@@ -78,6 +79,67 @@ describe('Skinfolio router', () => {
     expect(await screen.findByRole('button', { name: /Goth Annie/ })).toBeInTheDocument();
     expect(screen.getByText('Player')).toBeInTheDocument();
     checkCollectionIntro();
+    router.dispose();
+  });
+
+  it('shows the Emporium only during a synced sale and returns to Skins on expiry', async () => {
+    const now = Date.now();
+    vi.useFakeTimers();
+    vi.setSystemTime(now);
+    const refreshInterval = 5 * 60_000;
+    const sale = {
+      starts_at: new Date(now + refreshInterval + 1000).toISOString(),
+      ends_at: new Date(now + refreshInterval + 2000).toISOString(),
+      price_ea: 2000,
+      chroma_ids: [1002],
+    };
+    const offers = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json([]))
+      .mockResolvedValueOnce(Response.json([sale]))
+      .mockResolvedValueOnce(new Response(null, { status: 503 }));
+    vi.stubGlobal('fetch', async (url: string) => {
+      if (url.includes('/emporium_prices?')) return offers();
+      if (url.endsWith('champion-summary.json')) return Response.json([{ id: 1, name: 'Annie' }]);
+      if (url.endsWith('skins.json') || url === '/api/skins')
+        return Response.json({
+          1001: { id: 1001, name: 'Goth Annie', chromas: [{ id: 1002, name: 'Blue' }] },
+        });
+      if (url.includes('/owned_skins?')) return Response.json([{ skin_id: 1001 }]);
+      return Response.json([]);
+    });
+    const { Component, loader } = await import('../products/skinfolio/routes/SkinfolioRoute');
+    const router = createMemoryRouter([
+      { path: '/', Component, loader, HydrateFallback: routes[0]?.HydrateFallback },
+    ]);
+    await act(async () => {
+      render(<RouterProvider router={router} />);
+    });
+    const tab = () => screen.queryByRole('button', { name: 'Emporium' });
+    expect(offers).toHaveBeenCalledOnce();
+    expect(tab()).toBeNull();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(refreshInterval);
+    });
+    expect(offers).toHaveBeenCalledTimes(2);
+    expect(tab()).toBeNull();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Emporium' }));
+    expect(screen.getByText('2.000 EA')).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Blue' } });
+    await act(async () => {
+      fireEvent(document, new Event('visibilitychange'));
+    });
+    expect(offers).toHaveBeenCalledTimes(3);
+    expect(tab()).toHaveAttribute('aria-pressed', 'true');
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    expect(tab()).toBeNull();
+    expect(screen.getByRole('button', { name: 'Skins' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('searchbox')).toHaveValue('');
     router.dispose();
   });
 
