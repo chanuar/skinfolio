@@ -1,5 +1,11 @@
 export type Champion = { id: number; name: string };
-export type Chroma = { id: number; name: string; colors: string[]; image: string | null };
+export type Chroma = {
+  id: number;
+  name: string;
+  colors: string[];
+  image: string | null;
+  priceEA?: number;
+};
 export type Skin = {
   id: number;
   name: string;
@@ -70,7 +76,7 @@ export type Ownership = {
   syncHistory: SyncPoint[];
 };
 
-export type CollectionMode = 'skins' | 'chromas' | 'ofertas' | 'otros' | 'actividad';
+export type CollectionMode = 'skins' | 'chromas' | 'emporium' | 'ofertas' | 'otros' | 'actividad';
 export type CollectionView = 'all' | 'owned' | 'missing';
 export type CollectionSort = 'mastery' | 'completion' | 'alpha';
 export type SkinSection = { champ: Champion; skins: Skin[]; ownedCount: number; total: number };

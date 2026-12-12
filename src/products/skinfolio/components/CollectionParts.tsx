@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { profileIconUrl, rarityInfo, RARITIES } from '../api/catalog';
+import { essencePrice } from '../model/emporium';
 import type {
   Champion,
   Chroma,
@@ -193,6 +194,7 @@ const VIEWS: [CollectionView, string][] = [
 const TABS: [CollectionMode, string][] = [
   ['skins', 'Skins'],
   ['chromas', 'Chromas'],
+  ['emporium', 'Emporium'],
   ['ofertas', 'Ofertas'],
   ['otros', 'Otros'],
   ['actividad', 'Actividad'],
@@ -228,11 +230,11 @@ export function Controls({
   offersCount?: number;
 }) {
   const showFilters = mode === 'skins' || mode === 'chromas';
-  const showSearch = showFilters || mode === 'otros';
+  const showSearch = showFilters || mode === 'otros' || mode === 'emporium';
   const searchLabel =
     mode === 'otros'
       ? 'Buscar ward, emote o icono'
-      : mode === 'chromas'
+      : mode === 'chromas' || mode === 'emporium'
         ? 'Buscar chroma, skin o campeón'
         : 'Buscar skin o campeón';
   return (
@@ -488,16 +490,18 @@ function ChromaStone({
   onOpen: () => void;
 }) {
   const [c0, c1] = [chroma.colors[0], chroma.colors[1] ?? chroma.colors[0]];
+  const price = chroma.priceEA && !owned ? essencePrice(chroma.priceEA) : '';
   return (
     <button
       className={`chroma ${owned ? 'chroma--owned' : 'chroma--locked'}`}
       style={cssVars({ '--c0': c0, '--c1': c1 })}
       title={`${chroma.name}${owned ? '' : ' · no poseído'} · ver en grande`}
-      aria-label={`${chroma.name}, ${owned ? 'poseído' : 'no poseído'}`}
+      aria-label={`${chroma.name}, ${owned ? 'poseído' : 'no poseído'}${price ? ', ' + price : ''}`}
       onClick={onOpen}
     >
       <span className="chroma__stone" aria-hidden="true" />
       <span className="chroma__name">{chroma.name}</span>
+      {chroma.priceEA && <span className="chroma__price">{price || 'En colección'}</span>}
     </button>
   );
 }
@@ -511,7 +515,7 @@ export function ChromaCard({
   onOpen,
 }: {
   skin: Skin;
-  skinOwned: boolean;
+  skinOwned: boolean | undefined;
   chromas: Chroma[];
   ownedChromaIds: Set<number>;
   assetUrl: AssetUrl;
@@ -536,9 +540,11 @@ export function ChromaCard({
             aria-hidden="true"
           />
           <span className="chromacard__name">{skin.name}</span>
-          <span className="chromacard__count">
-            {ownedCount}/{chromas.length}
-          </span>
+          {skinOwned !== undefined && (
+            <span className="chromacard__count">
+              {ownedCount}/{chromas.length}
+            </span>
+          )}
         </div>
         <div className="chromacard__stones">
           {chromas.map((c) => (
@@ -550,7 +556,7 @@ export function ChromaCard({
             />
           ))}
         </div>
-        {!skinOwned && <div className="chromacard__note">Skin no poseída</div>}
+        {skinOwned === false && <div className="chromacard__note">Skin no poseída</div>}
       </div>
     </article>
   );

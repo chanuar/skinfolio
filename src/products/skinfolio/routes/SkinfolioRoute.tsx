@@ -12,6 +12,7 @@ import {
 import { ActivitySection } from '../components/ActivitySection';
 import { CosmeticsSection } from '../components/CosmeticsSection';
 import { OffersSection } from '../components/OffersSection';
+import { EmporiumSection } from '../components/EmporiumSection';
 import { SkinModal } from '../components/SkinModal';
 import {
   CollectionShowcase,
@@ -266,6 +267,7 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
         <Controls
           mode={mode}
           onMode={(value) => {
+            if (value !== mode && (value === 'emporium' || mode === 'emporium')) setQuery('');
             setMode(value);
             setDiscovery(null);
           }}
@@ -321,6 +323,15 @@ function App({ initialData }: { initialData: SkinfolioRouteData }) {
               onOpen={openSkin}
             />
           ))}
+
+        {mode === 'emporium' && (
+          <EmporiumSection
+            catalog={catalog}
+            ownership={initialData.ownership}
+            query={deferredQuery}
+            onOpen={openSkin}
+          />
+        )}
 
         {mode === 'ofertas' && (
           <OffersSection

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, SyntheticEvent } from 'react';
 import { rarityInfo } from '../api/catalog';
+import { essencePrice } from '../model/emporium';
 import type { Skin } from '../model/types';
 
 type AssetUrl = (path: string | null | undefined) => string;
@@ -127,7 +128,13 @@ export function SkinModal({
           />
           <h3 className="modal__name">
             {skin.name}
-            {chroma && <span className="modal__chroma-name"> · {chroma.name}</span>}
+            {chroma && (
+              <span className="modal__chroma-name">
+                {' '}
+                · {chroma.name}
+                {chroma.priceEA && !selectedOwned && ` · ${essencePrice(chroma.priceEA)}`}
+              </span>
+            )}
           </h3>
           <span className={`pill ${selectedOwned ? 'pill--owned' : 'pill--locked'}`}>
             {selectedOwned ? 'En tu colección' : chroma ? 'No poseído' : 'No poseída'}
@@ -137,7 +144,8 @@ export function SkinModal({
         {skin.chromas.length > 0 && (
           <>
             <div className="modal__sub">
-              Chromas · {ownedChromaCount}/{skin.chromas.length} desbloqueados
+              {skin.chromas[0]?.priceEA ? 'Emporium' : 'Chromas'} · {ownedChromaCount}/
+              {skin.chromas.length} desbloqueados
             </div>
             <div className="modal__stones">
               <button

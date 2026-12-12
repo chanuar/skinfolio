@@ -900,6 +900,63 @@ body.skinfolio-page {
     color: var(--parchment);
   }
 
+  .emporium__summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 0;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .emporium__summary strong {
+    display: block;
+    color: var(--gold);
+    font: 600 1.15rem var(--font-display);
+  }
+  .emporium .chip:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .emporium .chromagrid {
+    grid-template-columns: repeat(auto-fill, minmax(min(345px, 100%), 1fr));
+  }
+  .emporium .chromacard__name {
+    white-space: normal;
+    font-size: 1rem;
+  }
+  .emporium .chromacard__stones {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .emporium .chroma {
+    gap: 8px;
+    font-size: 0.9rem;
+    padding: 4px;
+  }
+  .emporium .chroma:hover {
+    background: var(--panel-2);
+  }
+  .emporium .chroma__stone {
+    filter: none;
+    border-style: solid;
+  }
+  .emporium .chroma__name {
+    color: var(--parchment);
+  }
+  .chroma__price {
+    margin-left: auto;
+    color: var(--arcane);
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+  .chroma--owned .chroma__price {
+    color: var(--gold);
+  }
+
   .modal {
     position: fixed;
     inset: 0;

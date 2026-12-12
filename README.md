@@ -26,6 +26,22 @@ The interface is in Spanish. Use the arrow keys to browse skins and Escape to re
 
 [See how the highlights are selected](src/products/skinfolio/model/collection.ts)
 
+## Essence Emporium
+
+The Emporium tab opens on owned skins with no unlocked chromas, including colors
+outside the sale when checking ownership. Switch to all owned skins or browse the
+whole sale. Like the rest of the collection, the tab excludes base skins.
+
+The store snapshot contains only chroma IDs grouped by blue essence price and the
+event dates. Ownership comes from the usual collection sync. To refresh the sale
+while the League client is signed in, point the exporter at the local Skinfolio
+collector directory, then review and deploy the updated JSON.
+
+```sh
+node scripts/export-emporium.mjs /path/to/collector
+npx prettier --write src/products/skinfolio/api/emporium.json
+```
+
 ## How a card gets its color
 
 [CommunityDragon](https://www.communitydragon.org/) supplies the public artwork, rarity
