@@ -19,6 +19,19 @@ const SITE_URL = 'https://skinfolio.chanuar.com';
 
 type Page = keyof typeof META;
 
+function setMeta(key: string, content: string | null) {
+  const attribute = key.startsWith('og:') ? 'property' : 'name';
+  const existing = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+  if (content === null) {
+    existing?.remove();
+    return;
+  }
+  const tag = existing ?? document.createElement('meta');
+  tag.setAttribute(attribute, key);
+  tag.content = content;
+  if (!existing) document.head.append(tag);
+}
+
 export function RouteEnvironment() {
   const matches = useMatches();
   const location = useLocation();
@@ -42,50 +55,35 @@ export function RouteEnvironment() {
     if (routeChanged) document.getElementById('main-content')?.focus();
   }, [location.pathname]);
 
-  return (
-    <>
-      <title>{meta.title}</title>
-      <meta name="description" content={meta.description} />
-      <meta name="theme-color" content="#010a13" />
-      <meta property="og:title" content={meta.title} />
-      <meta property="og:description" content={meta.description} />
-      <meta property="og:type" content="website" />
-      <meta property="og:locale" content="es_ES" />
-      <meta property="og:site_name" content="Skinfolio" />
-      <meta property="og:url" content={pageUrl} />
-      <meta property="og:image" content={image} />
-      <meta property="og:image:width" content={name === 'skinfolio' ? '1200' : '64'} />
-      <meta property="og:image:height" content={name === 'skinfolio' ? '630' : '64'} />
-      <meta
-        name="twitter:card"
-        content={name === 'skinfolio' ? 'summary_large_image' : 'summary'}
-      />
-      <meta name="twitter:title" content={meta.title} />
-      <meta name="twitter:description" content={meta.description} />
-      <meta name="twitter:image" content={image} />
-      {name === 'skinfolio' ? (
-        <>
-          <link rel="canonical" href={pageUrl} />
-          <link
-            rel="preload"
-            as="font"
-            type="font/woff2"
-            crossOrigin="anonymous"
-            href="/fonts/beaufort-bold.woff2"
-          />
-          <link
-            rel="preload"
-            as="font"
-            type="font/woff2"
-            crossOrigin="anonymous"
-            href="/fonts/spiegel-regular.woff2"
-          />
-        </>
-      ) : (
-        <meta name="robots" content="noindex, nofollow" />
-      )}
-      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-      <Outlet />
-    </>
-  );
+  useEffect(() => {
+    const home = name === 'skinfolio';
+    document.title = meta.title;
+    setMeta('description', meta.description);
+    setMeta('robots', home ? null : 'noindex, nofollow');
+    setMeta('og:title', meta.title);
+    setMeta('og:description', meta.description);
+    setMeta('og:type', 'website');
+    setMeta('og:locale', 'es_ES');
+    setMeta('og:site_name', 'Skinfolio');
+    setMeta('og:url', pageUrl);
+    setMeta('og:image', image);
+    setMeta('og:image:width', home ? '1200' : '64');
+    setMeta('og:image:height', home ? '630' : '64');
+    setMeta('twitter:card', home ? 'summary_large_image' : 'summary');
+    setMeta('twitter:title', meta.title);
+    setMeta('twitter:description', meta.description);
+    setMeta('twitter:image', image);
+
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (home) {
+      const link = canonical ?? document.createElement('link');
+      link.rel = 'canonical';
+      link.href = pageUrl;
+      if (!canonical) document.head.append(link);
+    } else {
+      canonical?.remove();
+    }
+  }, [name, meta, pageUrl, image]);
+
+  return <Outlet />;
 }
