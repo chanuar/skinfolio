@@ -171,7 +171,7 @@ describe('Skinfolio router', () => {
       expect(document.head.querySelectorAll('title')).toHaveLength(1);
       expect(document.title).toBe(
         home
-          ? 'Skinfolio | Colección de skins de League of Legends'
+          ? 'Skinfolio | Skins y chromas de League of Legends'
           : 'Página no encontrada | Skinfolio',
       );
       expect(document.head.querySelectorAll('meta[name="robots"]')).toHaveLength(home ? 0 : 1);
@@ -185,7 +185,7 @@ describe('Skinfolio router', () => {
         expect(descriptions).toHaveLength(3);
         for (const tag of descriptions) {
           expect(tag.content).toBe(
-            'Explora la colección de skins de League of Legends de Carlos Chanuar. Compara chromas por campeón y consulta los precios del Emporium en esencia azul.',
+            'Explora la colección de skins y chromas de Carlos Chanuar por campeón. Cuando el Emporium está activo, consulta los precios en esencia azul.',
           );
         }
         expect(JSON.parse(schemas[0]!.textContent!)).toEqual({
@@ -194,6 +194,12 @@ describe('Skinfolio router', () => {
           name: 'Skinfolio',
           url: 'https://skinfolio.chanuar.com/',
           inLanguage: 'es',
+          creator: {
+            '@type': 'Person',
+            '@id': 'https://chanuar.com/#person',
+            name: 'Carlos Chanuar',
+            url: 'https://chanuar.com/',
+          },
         });
         expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
           'href',

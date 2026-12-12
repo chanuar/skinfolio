@@ -3,9 +3,9 @@ import { Outlet, useLocation, useMatches } from 'react-router';
 
 const META = {
   skinfolio: {
-    title: 'Skinfolio | Colección de skins de League of Legends',
+    title: 'Skinfolio | Skins y chromas de League of Legends',
     description:
-      'Explora la colección de skins de League of Legends de Carlos Chanuar. Compara chromas por campeón y consulta los precios del Emporium en esencia azul.',
+      'Explora la colección de skins y chromas de Carlos Chanuar por campeón. Cuando el Emporium está activo, consulta los precios en esencia azul.',
     image: '/og.jpg',
   },
   notFound: {
@@ -91,6 +91,12 @@ export function RouteEnvironment() {
           name: 'Skinfolio',
           url: pageUrl,
           inLanguage: 'es',
+          creator: {
+            '@type': 'Person',
+            '@id': 'https://chanuar.com/#person',
+            name: 'Carlos Chanuar',
+            url: 'https://chanuar.com/',
+          },
         });
         document.head.append(script);
       }
