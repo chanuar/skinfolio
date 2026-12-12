@@ -114,7 +114,16 @@ describe('Skinfolio router', () => {
       );
       expect(document.head.querySelectorAll('meta[name="robots"]')).toHaveLength(home ? 0 : 1);
       expect(document.head.querySelectorAll('link[rel="canonical"]')).toHaveLength(home ? 1 : 0);
+      const schemas = document.head.querySelectorAll('script[type="application/ld+json"]');
+      expect(schemas).toHaveLength(home ? 1 : 0);
       if (home) {
+        expect(JSON.parse(schemas[0]!.textContent!)).toEqual({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Skinfolio',
+          url: 'https://skinfolio.chanuar.com/',
+          inLanguage: 'es',
+        });
         expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
           'href',
           'https://skinfolio.chanuar.com/',

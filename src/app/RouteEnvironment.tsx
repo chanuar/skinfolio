@@ -75,13 +75,28 @@ export function RouteEnvironment() {
     setMeta('twitter:image', image);
 
     const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const website = document.getElementById('skinfolio-website');
     if (home) {
       const link = canonical ?? document.createElement('link');
       link.rel = 'canonical';
       link.href = pageUrl;
       if (!canonical) document.head.append(link);
+      if (!website) {
+        const script = document.createElement('script');
+        script.id = 'skinfolio-website';
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Skinfolio',
+          url: pageUrl,
+          inLanguage: 'es',
+        });
+        document.head.append(script);
+      }
     } else {
       canonical?.remove();
+      website?.remove();
     }
   }, [name, meta, pageUrl, image]);
 
