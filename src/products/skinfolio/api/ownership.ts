@@ -1,5 +1,14 @@
 import { supabaseEnvironment } from '../../../shared/config/supabase';
-import type { Flair, Loot, Match, Offer, Ownership, Profile, Wallet } from '../model/types';
+import type {
+  EmporiumGroup,
+  Flair,
+  Loot,
+  Match,
+  Offer,
+  Ownership,
+  Profile,
+  Wallet,
+} from '../model/types';
 
 type PriceEntry = Offer;
 type PriceRow = {
@@ -77,6 +86,31 @@ async function qAll<T extends object>(pathAndQuery: string, pageSize = 1000): Pr
     rows.push(...page);
     if (page.length < pageSize) return rows;
   }
+}
+
+export async function fetchEmporium(): Promise<EmporiumGroup[]> {
+  if (!supabaseEnvironment.configured) throw new Error('Supabase no configurado');
+  const rows = await qAll<{
+    starts_at: string;
+    ends_at: string;
+    price_ea: number;
+    chroma_ids: number[];
+  }>(
+    'emporium_prices?select=starts_at,ends_at,price_ea,chroma_ids&order=starts_at,ends_at,price_ea',
+  );
+  return rows.map((row) => {
+    const startsAt = Date.parse(row.starts_at);
+    const endsAt = Date.parse(row.ends_at);
+    if (
+      !(startsAt < endsAt) ||
+      !Number.isSafeInteger(row.price_ea) ||
+      row.price_ea <= 0 ||
+      !Array.isArray(row.chroma_ids) ||
+      !row.chroma_ids.every((id) => Number.isSafeInteger(id) && id > 0)
+    )
+      throw new Error('Datos del Emporium no válidos');
+    return { startsAt, endsAt, priceEA: row.price_ea, chromaIds: row.chroma_ids };
+  });
 }
 
 type OptionalResult<T> = { data: T | null; warning: string | null };
@@ -192,7 +226,7 @@ export async function fetchOwnership(): Promise<{
     qAll<OwnedChromaRow>('owned_chromas?select=chroma_id,skin_id'),
     qAll<MasteryRow>('mastery?select=champion_id,level,points'),
     q<SyncRow>('sync_runs?select=ran_at,stats,loot,wallet&order=ran_at.desc&limit=1'),
-    optional(qAll<PriceRow>('skin_prices?select=*')),
+    optional(qAll<PriceRow>('skin_prices?select=*&or=(owned.eq.true,discount.gt.0)')),
     optional(q<MatchRow>('matches?select=*&order=played_at.desc&limit=12')),
     optional(qAll<CosmeticRow>('owned_cosmetics?select=item_type,item_id')),
     optional(

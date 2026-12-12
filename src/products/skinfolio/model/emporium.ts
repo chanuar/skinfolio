@@ -1,19 +1,19 @@
-import event from '../api/emporium.json';
 import { normalizeText } from './collection';
-import type { Catalog, Chroma, Ownership, Skin } from './types';
+import type { Catalog, Chroma, EmporiumGroup, Ownership, Skin } from './types';
 
 export type EmporiumView = 'all' | 'owned' | 'first';
 type EmporiumSkin = Omit<Skin, 'chromas'> & { chromas: (Chroma & { priceEA: number })[] };
 const amount = new Intl.NumberFormat('es', { useGrouping: true });
 export const essencePrice = (value: number) => `${amount.format(value)} EA`;
-export const endsAt = Date.parse(event.endsAt);
-export function isEmporiumActive(now: number) {
-  return Date.parse(event.startsAt) <= now && now < endsAt;
-}
-
-const prices = new Map<number, number>();
-for (const [price, ids] of Object.entries(event.prices)) {
-  for (const id of ids) prices.set(id, Number(price));
+export function activeEmporium(groups: EmporiumGroup[], now: number) {
+  const prices = new Map<number, number>();
+  let endsAt = Infinity;
+  for (const group of groups) {
+    if (group.startsAt > now || now >= group.endsAt) continue;
+    endsAt = Math.min(endsAt, group.endsAt);
+    for (const id of group.chromaIds) prices.set(id, group.priceEA);
+  }
+  return { prices, endsAt };
 }
 
 export function emporiumSkins(
@@ -21,6 +21,7 @@ export function emporiumSkins(
   ownership: Ownership | null,
   view: EmporiumView,
   search: string,
+  prices: ReadonlyMap<number, number>,
 ) {
   const query = normalizeText(search.trim());
   const results: EmporiumSkin[] = [];

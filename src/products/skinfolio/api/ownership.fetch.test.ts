@@ -8,7 +8,7 @@ vi.mock('../../../shared/config/supabase', () => ({
   },
 }));
 
-import { fetchOwnership } from './ownership';
+import { fetchEmporium, fetchOwnership } from './ownership';
 
 const response = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -19,6 +19,30 @@ const response = (body: unknown, status = 200) =>
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Skinfolio Supabase reads', () => {
+  it('loads grouped Emporium prices and rejects invalid offers', async () => {
+    const row = {
+      starts_at: '2026-12-01',
+      ends_at: '2027-01-01',
+      price_ea: 2000,
+      chroma_ids: [101, 102],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(response([row]))
+        .mockResolvedValueOnce(response([{ ...row, price_ea: 0 }])),
+    );
+    await expect(fetchEmporium()).resolves.toEqual([
+      {
+        startsAt: Date.parse(row.starts_at),
+        endsAt: Date.parse(row.ends_at),
+        priceEA: 2000,
+        chromaIds: [101, 102],
+      },
+    ]);
+    await expect(fetchEmporium()).rejects.toThrow('Datos del Emporium');
+  });
   it('starts independent reads together and accepts a missing optional table', async () => {
     const releases: Array<() => void> = [];
     vi.stubGlobal(

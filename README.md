@@ -32,15 +32,12 @@ The Emporium tab opens on owned skins with no unlocked chromas, including colors
 outside the sale when checking ownership. Switch to all owned skins or browse the
 whole sale. Like the rest of the collection, the tab excludes base skins.
 
-The store snapshot contains only chroma IDs grouped by blue essence price and the
-event dates. Ownership comes from the usual collection sync. To refresh the sale
-while the League client is signed in, point the exporter at the local Skinfolio
-collector directory, then review and deploy the updated JSON.
-
-```sh
-node scripts/export-emporium.mjs /path/to/collector
-npx prettier --write src/products/skinfolio/api/emporium.json
-```
+The local collector (v0.4 or newer) updates the Emporium alongside ownership.
+Apply its `supabase/migration-003.sql` once. The collector calls `sync_emporium`
+to replace the current offers in one transaction. Each row in `emporium_chromas`
+holds one chroma's ID, price and sale window. Opening the tab reads the
+`emporium_prices` view, which groups IDs by price and dates. Offers expire on
+their own even if the client is offline. Future events need only a normal sync.
 
 ## How a card gets its color
 

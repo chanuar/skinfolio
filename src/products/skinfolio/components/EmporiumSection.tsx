@@ -1,13 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { assetUrl } from '../api/catalog';
-import {
-  emporiumSkins,
-  endsAt,
-  essencePrice,
-  isEmporiumActive,
-  type EmporiumView,
-} from '../model/emporium';
-import type { Catalog, Ownership, Skin } from '../model/types';
+import { fetchEmporium } from '../api/ownership';
+import { activeEmporium, emporiumSkins, essencePrice, type EmporiumView } from '../model/emporium';
+import type { Catalog, EmporiumGroup, Ownership, Skin } from '../model/types';
 import { ChromaCard } from './CollectionParts';
 
 const views: [EmporiumView, string][] = [
@@ -16,11 +11,6 @@ const views: [EmporiumView, string][] = [
   ['first', 'Obtenidas sin chromas'],
 ];
 const noChromas = new Set<number>();
-const closingDate = new Date(endsAt).toLocaleString('es', {
-  dateStyle: 'long',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-});
 
 export function EmporiumSection({
   catalog,
@@ -34,17 +24,50 @@ export function EmporiumSection({
   onOpen: (skin: Skin, chromaId: number | null, sequence: Skin[]) => void;
 }) {
   const [view, setView] = useState<EmporiumView>(ownership ? 'first' : 'all');
-  const [active, setActive] = useState(() => isEmporiumActive(Date.now()));
+  const [groups, setGroups] = useState<EmporiumGroup[] | 'error' | null>(null);
+  const [now, setNow] = useState(Date.now);
   useEffect(() => {
-    if (!active) return;
-    const timer = setInterval(() => setActive(isEmporiumActive(Date.now())), 60000);
-    return () => clearInterval(timer);
-  }, [active]);
-  const skins = useMemo(
-    () => (active ? emporiumSkins(catalog, ownership, view, query) : []),
-    [active, catalog, ownership, view, query],
+    let cancelled = false;
+    fetchEmporium().then(
+      (data) => {
+        if (!cancelled) setGroups(data);
+      },
+      () => {
+        if (!cancelled) setGroups('error');
+      },
+    );
+    const timer = setInterval(() => setNow(Date.now()), 60000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, []);
+  const { prices, endsAt } = useMemo(
+    () => activeEmporium(Array.isArray(groups) ? groups : [], now),
+    [groups, now],
   );
-  if (!active) return <p className="empty">El Emporium de esencia azul está cerrado.</p>;
+  const skins = useMemo(
+    () => (prices.size ? emporiumSkins(catalog, ownership, view, query, prices) : []),
+    [prices, catalog, ownership, view, query],
+  );
+  if (groups === null)
+    return (
+      <p className="empty" role="status">
+        Cargando el Emporium…
+      </p>
+    );
+  if (groups === 'error')
+    return (
+      <p className="empty" role="alert">
+        No se pudieron cargar las ofertas del Emporium.
+      </p>
+    );
+  if (!prices.size) return <p className="empty">El Emporium de esencia azul está cerrado.</p>;
+  const closingDate = new Date(endsAt).toLocaleString('es', {
+    dateStyle: 'long',
+    timeStyle: 'short',
+    timeZone: 'UTC',
+  });
   const count = skins.reduce((sum, skin) => sum + skin.chromas.length, 0);
   const minimum = skins.reduce(
     (sum, skin) => sum + Math.min(...skin.chromas.map((c) => c.priceEA)),

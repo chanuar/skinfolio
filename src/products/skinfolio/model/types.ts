@@ -55,6 +55,12 @@ export type Match = {
 };
 export type OwnershipEvent = { itemType: string; itemId: number; acquiredAt: string };
 export type SyncPoint = { skinsOwned: number };
+export type EmporiumGroup = {
+  startsAt: number;
+  endsAt: number;
+  priceEA: number;
+  chromaIds: number[];
+};
 
 export type Ownership = {
   profile: Profile | null;

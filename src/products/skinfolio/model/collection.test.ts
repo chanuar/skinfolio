@@ -8,8 +8,7 @@ import {
   rarityTotals,
 } from './collection';
 import type { Catalog, Ownership, Skin } from './types';
-import event from '../api/emporium.json';
-import { emporiumSkins, isEmporiumActive } from './emporium';
+import { emporiumSkins, activeEmporium } from './emporium';
 
 const skins: Skin[] = [
   {
@@ -91,24 +90,37 @@ const filters = {
 
 describe('Skinfolio collection model', () => {
   it('only shows Emporium offers during the sale window', () => {
-    expect(isEmporiumActive(Date.parse(event.startsAt) - 1)).toBe(false);
-    expect(isEmporiumActive(Date.parse(event.startsAt))).toBe(true);
-    expect(isEmporiumActive(Date.parse(event.endsAt))).toBe(false);
+    const groups = [
+      { startsAt: 1, endsAt: 5, priceEA: 2000, chromaIds: [15, 16] },
+      { startsAt: 2, endsAt: 4, priceEA: 10000, chromaIds: [17] },
+    ];
+    expect(activeEmporium(groups, 0).prices.size).toBe(0);
+    expect(activeEmporium(groups, 2)).toEqual({
+      endsAt: 4,
+      prices: new Map([
+        [15, 2000],
+        [16, 2000],
+        [17, 10000],
+      ]),
+    });
+    expect(activeEmporium(groups, 4).prices.size).toBe(2);
+    expect(activeEmporium(groups, 5).prices.size).toBe(0);
   });
   it('checks the entire skin for owned colors before filtering Emporium offers', () => {
-    const [price, ids] = Object.entries(event.prices)[0]!;
+    const ids = [101, 102, 103];
+    const prices = new Map(ids.map((id) => [id, 2000]));
     const saleSkins = skins.map((skin, i) => ({
       ...skin,
       chromas: [...skin.chromas, { id: ids[i]!, name: 'Rubí', colors: [], image: null }],
     }));
     const store = { ...catalog, skinsByChampion: new Map([[1, saleSkins]]) };
     const collection = { ...ownership, ownedSkinIds: new Set([1, 2]) };
-    expect(emporiumSkins(store, null, 'all', 'ahri')).toHaveLength(3);
-    expect(emporiumSkins(store, collection, 'owned', '').map((s) => s.id)).toEqual([1, 2]);
-    expect(emporiumSkins(store, collection, 'first', 'rubi')).toMatchObject([
-      { id: 2, chromas: [{ name: 'Rubí', priceEA: Number(price) }] },
+    expect(emporiumSkins(store, null, 'all', 'ahri', prices)).toHaveLength(3);
+    expect(emporiumSkins(store, collection, 'owned', '', prices).map((s) => s.id)).toEqual([1, 2]);
+    expect(emporiumSkins(store, collection, 'first', 'rubi', prices)).toMatchObject([
+      { id: 2, chromas: [{ name: 'Rubí', priceEA: 2000 }] },
     ]);
-    expect(emporiumSkins(store, collection, 'owned', 'zafiro')).toEqual([]);
+    expect(emporiumSkins(store, collection, 'owned', 'zafiro', prices)).toEqual([]);
   });
   it('normalizes accented search', () =>
     expect(normalizeText('ÁHRI corazón')).toBe('ahri corazon'));
