@@ -404,21 +404,15 @@ body.skinfolio-page {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    transition:
-      color 150ms ease,
-      box-shadow 150ms ease,
-      background 150ms ease,
-      transform 100ms ease;
   }
-  .chip:hover {
-    color: var(--parchment);
-    background:
-      linear-gradient(180deg, var(--panel-2), #0a1425) padding-box,
-      linear-gradient(180deg, var(--gold), var(--gold-deep)) border-box;
-    box-shadow: 0 0 10px rgba(200, 170, 110, 0.15);
-  }
-  .chip:active {
-    transform: translateY(1px);
+  @media (hover: hover) and (pointer: fine) {
+    .chip:enabled:not(.chip--active):hover {
+      color: var(--parchment);
+      border-color: rgba(200, 170, 110, 0.35);
+      transition:
+        color 80ms ease,
+        border-color 80ms ease;
+    }
   }
   .chip--active {
     color: #0a1428;

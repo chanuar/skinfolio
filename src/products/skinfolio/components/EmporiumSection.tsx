@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useDeferredValue, useMemo, useState } from 'react';
 import { assetUrl } from '../api/catalog';
 import { emporiumSkins, essencePrice, type EmporiumView } from '../model/emporium';
 import type { Catalog, Ownership, Skin } from '../model/types';
@@ -11,22 +11,51 @@ const views: [EmporiumView, string][] = [
 ];
 const noChromas = new Set<number>();
 
-export function EmporiumSection({
-  prices,
-  endsAt,
-  catalog,
-  ownership,
-  query,
-  onOpen,
-}: {
+type EmporiumProps = {
   prices: ReadonlyMap<number, number>;
   endsAt: number;
   catalog: Catalog;
   ownership: Ownership | null;
   query: string;
   onOpen: (skin: Skin, chromaId: number | null, sequence: Skin[]) => void;
-}) {
-  const [view, setView] = useState<EmporiumView>(ownership ? 'first' : 'all');
+};
+
+export function EmporiumSection(props: EmporiumProps) {
+  const [view, setView] = useState<EmporiumView>(props.ownership ? 'first' : 'all');
+  const deferredView = useDeferredValue(view);
+  return (
+    <section className="emporium" aria-label="Emporium de esencia azul">
+      <div
+        className="controls__row controls__row--filters"
+        role="group"
+        aria-label="Filtrar skins del Emporium"
+      >
+        {views.map(([key, label]) => (
+          <button
+            key={key}
+            className={`chip ${view === key ? 'chip--active' : ''}`}
+            aria-pressed={view === key}
+            disabled={!props.ownership && key !== 'all'}
+            onClick={() => setView(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <EmporiumResults {...props} view={deferredView} />
+    </section>
+  );
+}
+
+const EmporiumResults = memo(function EmporiumResults({
+  prices,
+  endsAt,
+  catalog,
+  ownership,
+  query,
+  onOpen,
+  view,
+}: EmporiumProps & { view: EmporiumView }) {
   const skins = useMemo(
     () => emporiumSkins(catalog, ownership, view, query, prices),
     [prices, catalog, ownership, view, query],
@@ -42,24 +71,7 @@ export function EmporiumSection({
     0,
   );
   return (
-    <section className="emporium" aria-label="Emporium de esencia azul">
-      <div
-        className="controls__row controls__row--filters"
-        role="group"
-        aria-label="Filtrar skins del Emporium"
-      >
-        {views.map(([key, label]) => (
-          <button
-            key={key}
-            className={`chip ${view === key ? 'chip--active' : ''}`}
-            aria-pressed={view === key}
-            disabled={!ownership && key !== 'all'}
-            onClick={() => setView(key)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+    <>
       <div className="emporium__summary">
         <div role="status">
           <strong>
@@ -88,6 +100,6 @@ export function EmporiumSection({
           />
         ))}
       </div>
-    </section>
+    </>
   );
-}
+});
